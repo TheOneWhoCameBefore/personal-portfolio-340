@@ -11,7 +11,7 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 | Phase | State | Handoff |
 |---|---|---|
 | 1. Explain the system | Complete | Updated `content/profile.json`, `content/final-submission.json`, and `content/artifacts.json`. All three parsed in PowerShell and Python. The five reader questions and December PDF regression check passed. Phase 2 revises the artifact accounts. Phases 3 and 4 wire the shared opening and sequence into the PDF and site. |
-| 2. Explain the engineering decisions | Pending | Requires the Phase 1 project introduction and outline. |
+| 2. Explain the engineering decisions | Complete | Revised `content/artifacts.json` and `content/reflections.json`. JSON parsing, source hashes, evidence reruns, exact figure matches, and the in-memory print build passed. The handoff records the passage and evidence checks. Phase 3 needs a fresh PDF export and validator update. |
 | 3. Produce the employer PDF | Pending | Requires the four revised artifact records. |
 | 4. Build the public site | Pending | Requires the reviewed narrative and exported PDF. |
 | 5. Deploy from GitHub to Netlify | Pending | Requires the tested site, Joshua’s repository URL and account access. |
@@ -59,6 +59,60 @@ PowerShell `ConvertFrom-Json` and the print builder's Python `read_json` parsed 
 3. Update `content/reflections.json`. Show how discovering the board fault changed Joshua’s pre-order checks. Tie concrete actions to Intellectually Enlarging and Character Building, preserve instructor and author feedback separately, and update the AI disclosure to describe actual assistance and personal checks.
 
 **Test and finish.** For all four artifacts, record the exact passage for problem, individual contribution, result, revision or learning, and demonstrated skill. Trace one headline value per artifact to its figure and source record, including units and hardware revision. Read the final sentence of each section beside the first sentence of the next. Repair unexplained jumps. Preserve unresolved measurement limits in the copy.
+
+### Phase 2 handoff
+
+Keep the problem and individual contribution ahead of the result. Keep the annotated schematic, routing detail, and replacement spectrum in the same PCB account, even if it spans multiple PDF pages. Put the 5.0 V LED comparison beside the I–V figure and label the 270 Ω prediction as an extrapolation. The existing `revision` record carries instructor feedback. Render the separate `authorReview` record alongside it in both builders. Joshua’s review of the new first-person copy and attribution is pending.
+
+#### Exact passages checked
+
+**Can the receiver pick out player tones in simulation?**
+
+- Problem — “A laser tag receiver identifies the player from the rate of light pulses hitting its photodiode. On a 3.3 V supply with two amplifier stages, we needed to amplify the 1.25–3.636 kHz player tones while keeping stronger lighting interference near 20 kHz out of the second stage.”
+- Individual contribution — “My lab partner and I built the Qucs-S receiver model together. I chose to put a twin-T notch between the amplifier stages and tuned its resistors and capacitors to suppress the interference before the second stage amplified the signal.”
+- Result — “The dip marked at 20 kHz shows a 77.0 dB modeled reduction from the first-stage output to the notch output. Across 1.25–3.636 kHz, the full receiver’s modeled output voltage per unit of input current varies by 6.67 dB, above the lab’s 3 dB target. Players at different tone frequencies could produce uneven output levels even at the same input current.”
+- Revision or learning — “The depth of the notch told me how well the model rejected the interference. The player-band spread gave me a second check and a reason to see how the circuit behaved with real parts.”
+- Demonstrated skill — “I used the intermediate nodes to isolate the filter’s effect and checked the full input-to-output response against the player-band target.”
+
+**What did we see when we tested the breadboard receiver?**
+
+- Problem — “The laser tag receiver turns pulses from a test laser into electrical tones. Building the modeled circuit on a breadboard let us see how actual part values and the limits of the physical amplifier affected that waveform.”
+- Individual contribution — “My lab partner and I assembled the breadboard. I measured the available resistors and capacitors, chose parts close to the model values, and recorded and checked the oscilloscope exports.”
+- Result — “In the first 5 ms shown from scope_20.csv, the highest CH1 sample is 3.16 V. The tops of several cycles flatten near 3.14 V. A rectangular FFT of the full capture gives 350, 349, and 369 mV RMS at the three player tones, a 0.48 dB spread for this capture.”
+- Revision or learning — “I initially treated the 3.45 V axis limit as a reading. Checking the CSV gave me the 3.16 V sample peak and showed why I should save the stage voltages and scope settings when I need to explain a waveform.”
+- Demonstrated skill — “I checked actual component values against the simulation, captured the physical response, and went back to the raw samples to verify what the graph showed.”
+
+**Why did the first receiver board fail?**
+
+- Problem — “We moved the laser tag receiver from the breadboard onto a fabricated board and expected to see player-tone peaks. My lab partner and I populated and tested the class-order board, but the scope showed a steady line. A classmate called attention to the display, and after checking the bench setup I went back to the KiCad schematic.”
+- Individual contribution — “My lab partner and I drew the KiCad schematic together, and I laid out the PCB with input from my partner. I traced the fault from the schematic to the routed pins, corrected the connections, and chose to reorder. My lab partner and I soldered and tested the replacement together.”
+- Result — “The replacement arrived one day before the deadline. On the retest, the receiver spectrum showed peaks near 1,250, 2,000, and 3,636 Hz. In the saved r26.csv capture, even the weakest player peak (355 mV RMS) stands 207 mV above the largest bin outside the player-tone bands.”
+- Revision or learning — “I can now follow a bias connection from the model through the schematic to the physical pin. On the next board I’ll make that check before ordering and document the input for the retest.”
+- Demonstrated skill — “I traced a bench symptom to specific PCB connections, weighed repair options on a deadline, and used the retest to check whether the receiver recovered the player tones.”
+
+**Can a model predict the transmitter LED current?**
+
+- Problem — “The transmitter’s LED sends the pulses that the laser tag receiver detects. To choose a series resistor for a target current, we needed to know how much voltage the LED drops as the current changes.”
+- Individual contribution — “My lab partner and I shared the LED sweep and bench testing. While we were troubleshooting, I identified two damaged resistors.”
+- Result — “At 5.0 V the scope-only fit predicts 10.81 mA with 270 Ω and 113.26 mA with 22 Ω. The Lab 4 report records 11.0 and 116.0 mA, respectively. The 22 Ω comparison checks the fit within the measured range. The 270 Ω comparison is an extrapolation below it.”
+- Revision or learning — “The two comparisons give me some confidence in using the curve to choose a resistor near the tested conditions. The sense-channel offset affects both calculated quantities, so next time I would check both scope zeroes and measure the sense resistor before fitting.”
+- Demonstrated skill — “I checked components during troubleshooting and learned to turn two scope voltages into the current and voltage a diode model needs.”
+
+#### Headline values traced
+
+| Artifact and figure | Source, units, and hardware |
+|---|---|
+| Receiver model, `notch.svg` | The marked −77.0 dB at 20 kHz is a 77.0 dB reduction. `simulation.notch_db_at_20000_hz` is −77.00169464271367 dB. The Lab 3 Milestone 1 archived deck was rerun in ngspice 45.2 with the MCP6001-family model, comparing `notch_out` with `s1_out` at 40 nA AC input with DC bias retained. This is the pre-breadboard model. |
+| Breadboard, `breadboard.svg` | The labeled 3.16 V maximum rounds `breadboard_receiver.window_0_to_5_ms.max_v` (3.16482416 V). The source is the 0–5 ms CH1 time block of `scope_20.csv` from the breadboard tested with the lab laser. The repeated upper plateau is visible. The exact probe point and optical conditions remain unconfirmed. |
+| PCB retest, `pcb-spectrum.svg` | The labeled 3,636 Hz peak is approximately 355 mV RMS. `pcb_receiver.rectangular` gives 3,636.218 Hz and 0.355091 V RMS from `r26.csv` CH1 on the replacement PCB. The original and replacement KiCad files confirm the marked net changes. Optical distance and probe point remain unconfirmed. |
+| Transmitter LED, `led-iv.svg` and adjacent 5.0 V comparison | The red curve is the `scope_0.csv` scope-only fit for the Lab 4 LED bench fixture. Solving along that curve for the 5.0 V, 22 Ω series circuit yields 113.26 mA from `led.bench_comparison`, versus the 116.0 mA DMM reading on page 8 of the Lab 4 report. The DMM point is a comparison to the plot. The Lab 4 fixture is distinct from both receiver builds. The 270 Ω prediction is extrapolated below the plotted fit range. |
+
+#### Sequence and validation
+
+- Read each account from its opening through its closing next step, then read the adjacent opening in sequence. The model closes with an assembled-receiver sweep and the breadboard opens with the move to physical parts. The breadboard closes by carrying its test records into the fabricated comparison, and the PCB opens with that build and the steady output. The PCB closes with a fabrication and receiver-test check, and the LED opening explicitly shifts to the transmitter and the current that produces the pulses. The LED closes with a better DC measurement and Design Journey opens by reflecting on the semester’s circuit work.
+- PowerShell `ConvertFrom-Json` and Python `read_json` parsed both edited files. The source check verified the artifact order, five passages per artifact, figure alt text and captions, evidence and source paths, both BYU Aims, and the distinct feedback records. All five measurement-source SHA-256 hashes and the three public capture copies matched.
+- Reran the archived model in ngspice, reanalyzed the breadboard and replacement CH1 captures, refit the LED sweep, and checked pad mappings in both PCB revisions. The results matched `review/final-measurements.json`. The four SVG plots regenerated in a temporary folder matched the committed figures byte for byte. Read the Checkpoint 2 and December PDF text and checked the December PCB and LED figures in Poppler renders.
+- The existing print builder generated HTML in memory and included all four problem statements and the revised disclosure. The December PDF validator passed with the original reflection from `8df6a80` and all six destinations resolved. When run with the revised Phase 2 source, its sole failure was the revised disclosure absent from the existing December PDF. Phase 3 rebuilds the PDF, integrates both feedback records, and updates the layout and validator. Phase 4 integrates the same content into the site.
 
 ## Phase 3 — Produce a PDF that stands on its own
 

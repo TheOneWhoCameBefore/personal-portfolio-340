@@ -5,31 +5,31 @@
     "title": "Can the receiver pick out player tones in simulation?",
     "milestone": "Lab 3, Milestone 1",
     "status": "Small-signal model and transient rerun",
-    "summary": "I added a twin-T network between the two amplifier stages to reject 20 kHz lighting interference. The loaded model puts the notch at the intended frequency.",
-    "problem": "The photodiode receiver had to amplify player tones from 1.25 to 3.636 kHz on a single 3.3 V supply. The filter needed to reject a much larger interference tone near 20 kHz without sacrificing the upper player tones.",
-    "contribution": "My lab partner and I built the Qucs-S model together. I added the twin-T notch and adjusted the component values.",
-    "result": "The model shows 77.0 dB of attenuation across the twin-T at 20 kHz. The full receiver’s modeled small-signal transimpedance varies by 6.67 dB across 1.25–3.636 kHz, above the lab report’s 3 dB target.",
-    "demonstrates": "I used the first-stage and notch output nodes to isolate the filter’s effect, then checked the response of the complete signal path separately.",
+    "summary": "I tuned a twin-T notch between the receiver’s two amplifier stages. The model shows deep rejection at 20 kHz, with more variation than we wanted across the player tones.",
+    "problem": "A laser tag receiver identifies the player from the rate of light pulses hitting its photodiode. On a 3.3 V supply with two amplifier stages, we needed to amplify the 1.25–3.636 kHz player tones while keeping stronger lighting interference near 20 kHz out of the second stage.",
+    "contribution": "My lab partner and I built the Qucs-S receiver model together. I chose to put a twin-T notch between the amplifier stages and tuned its resistors and capacitors to suppress the interference before the second stage amplified the signal.",
+    "result": "The dip marked at 20 kHz shows a 77.0 dB modeled reduction from the first-stage output to the notch output. Across 1.25–3.636 kHz, the full receiver’s modeled output voltage per unit of input current varies by 6.67 dB, above the lab’s 3 dB target. Players at different tone frequencies could produce uneven output levels even at the same input current.",
+    "demonstrates": "I used the intermediate nodes to isolate the filter’s effect and checked the full input-to-output response against the player-band target.",
     "approach": [
-      "I chose 796 Ω for each series resistor and 10 nF for each series capacitor. With the matched shunt values of 398 Ω and 20 nF, 1/(2πRC) puts the ideal notch near 20 kHz.",
-      "For the AC rerun, a constant 40 nA excitation at the photodiode input left the original DC bias in place. The plot divides notch_out by s1_out. Overall transimpedance uses out divided by the input current."
+      "I chose 796 Ω for each series resistor and 10 nF for each series capacitor. The matching shunt values, 398 Ω and 20 nF, put the ideal notch near 20 kHz using 1/(2πRC).",
+      "The AC rerun held the original DC bias and drove the modeled photodiode input with a 40 nA small signal. The plot divides the notch output (notch_out) by the first-stage output (s1_out). The player-band check uses the final output (out) divided by the input current."
     ],
     "limitations": [
-      "The AC sweep uses nominal values and the Microchip MCP6001-family model for both amplifier channels. Component tolerances and output swing can change the hardware result."
+      "The sweep used nominal components and the Microchip MCP6001-family model for both amplifier channels. Component tolerances can shift the notch, and limited output swing can change the response at larger signals."
     ],
-    "learning": "The notch depth and passband spread told me different things. I could tune the filter at the interference frequency and still have work to do across the player band.",
+    "learning": "The depth of the notch told me how well the model rejected the interference. The player-band spread gave me a second check and a reason to see how the circuit behaved with real parts.",
     "nextStep": "Sweep the assembled receiver at fixed input amplitude and load, with enough headroom to measure small-signal response.",
     "verification": "The archived netlist was rerun in ngspice 45.2 using the Microchip MCP6001-family macromodel. The saved 5 ms multi-source transient also reran and reached 3.22 V peak-to-peak at out, referenced to the model’s virtual ground.",
     "media": {
       "src": "assets/evidence/portfolio/notch.svg",
       "alt": "Modeled twin-T insertion response with a sharp notch at 20 kHz.",
-      "caption": "Voltage ratio from the modeled first-stage output (s1_out) to the notch output (notch_out)."
+      "caption": "Follow the dip to the marked −77.0 dB point at 20 kHz. The ngspice rerun of the archived Lab 3 model compares notch_out with s1_out using a 40 nA AC photodiode stimulus at the original bias. The nominal-value, small-signal result leaves hardware tolerances and output swing to be checked."
     },
     "evidence": [
       {
         "path": "assets/evidence/portfolio/notch.svg",
         "label": "View the modeled notch response",
-        "kind": "Loaded twin-T response, measured between the modeled first-stage output (s1_out) and notch output (notch_out)."
+        "kind": "Follow the dip to the marked −77.0 dB point at 20 kHz. The ngspice rerun of the archived Lab 3 model compares notch_out with s1_out using a 40 nA AC photodiode stimulus at the original bias. The nominal-value, small-signal result leaves hardware tolerances and output swing to be checked."
       },
       {
         "path": "assets/evidence/downloads/receiver-model.cir",
@@ -51,32 +51,32 @@
     "title": "What did we see when we tested the breadboard receiver?",
     "milestone": "Lab 3, Milestone 2",
     "status": "Breadboard receiver capture reanalyzed",
-    "summary": "I measured the available resistors and capacitors and recorded the scope captures. The receiver trace reaches 3.16 V in the plotted 5 ms window.",
-    "problem": "We built the circuit with available parts and used the lab laser to see what the receiver produced on the bench.",
-    "contribution": "My lab partner and I assembled the breadboard. I measured the resistors and capacitors against the model values, recorded the oscilloscope captures, and checked the saved files.",
-    "result": "The saved receiver trace reaches 3.16 V from 0 to 5 ms. Its three strongest player-tone amplitudes are 350, 349, and 369 mV RMS, a spread of 0.48 dB in this capture.",
-    "demonstrates": "I used measured component values to carry the design onto a breadboard and checked the scope export against the plotted trace.",
+    "summary": "The breadboard showed a repeated plateau near 3.14 V. I went back to the saved samples to distinguish the measured peak from the plot scale.",
+    "problem": "The laser tag receiver turns pulses from a test laser into electrical tones. Building the modeled circuit on a breadboard let us see how actual part values and the limits of the physical amplifier affected that waveform.",
+    "contribution": "My lab partner and I assembled the breadboard. I measured the available resistors and capacitors, chose parts close to the model values, and recorded and checked the oscilloscope exports.",
+    "result": "In the first 5 ms shown from scope_20.csv, the highest CH1 sample is 3.16 V. The tops of several cycles flatten near 3.14 V. A rectangular FFT of the full capture gives 350, 349, and 369 mV RMS at the three player tones, a 0.48 dB spread for this capture.",
+    "demonstrates": "I checked actual component values against the simulation, captured the physical response, and went back to the raw samples to verify what the graph showed.",
     "approach": [
-      "Use the confirmed breadboard receiver export, scope_20.csv, and the raw CH1 time block.",
-      "Take the strongest FFT bin within ±100 Hz of each player tone. Use the same exclusion bands when searching for the largest remaining component."
+      "We tested the breadboard receiver with the lab laser and saved its response. The time plot uses CH1 from the confirmed breadboard export, scope_20.csv.",
+      "The spectrum uses the strongest rectangular FFT bin within ±100 Hz of each player tone. Excluding those bands from the remaining search leaves a largest bin of 135 mV RMS near 6 kHz, 214 mV below the weakest player peak."
     ],
     "limitations": [
-      "The report associates this file with a 40 ft mounted test and labels it as PCB data. The capture is from the breadboard, and its probe point, exact optical conditions, and analog acquisition bandwidth are unconfirmed.",
-      "The trace repeatedly levels near 3.14 V. The saved channels do not identify the stage or mechanism responsible. The F1 spectrum also repeats at its own 397 mV ceiling, a separate observation."
+      "I confirmed that scope_20.csv came from the breadboard. The Lab 3 report had assigned it to the mounted PCB test. The exact probe point and reference, optical distance and drive, scope range, and analog bandwidth are unconfirmed.",
+      "The saved trace shows flattening. Simultaneous input, stage outputs, bias, and supply rails at more than one drive level would help distinguish amplifier saturation, a moving supply or bias, and a scope range limit. The separate F1 spectrum repeats at a 397 mV display ceiling. The snapshot of three tone levels leaves gain flatness and the source-off noise floor unmeasured."
     ],
-    "learning": "I had initially read a 3.45 V plot limit as a measurement. Checking the CSV gave me the actual 3.16 V sample maximum and made me more careful about what a trace can support.",
-    "nextStep": "Save the stimulus, stage outputs, bias and supply rails together at reduced drive to see where the waveform first flattens.",
+    "learning": "I initially treated the 3.45 V axis limit as a reading. Checking the CSV gave me the 3.16 V sample peak and showed why I should save the stage voltages and scope settings when I need to explain a waveform.",
+    "nextStep": "Record the test stimulus, both stage outputs, the bias, and the supply rails at a lower drive level. Carry those test records forward when comparing a fabricated receiver with the breadboard.",
     "verification": "The rectangular FFT reproduces the Lab 3 report’s three amplitudes and its 0.48 dB spread. With the documented ±100 Hz exclusions, the largest remaining bin is 135 mV RMS near 6 kHz. That gives a 214 mV margin, close to the report’s 214.7 mV under its calculation.",
     "media": {
       "src": "assets/evidence/portfolio/breadboard.svg",
       "alt": "Breadboard receiver channel 1 between 0 and 5 milliseconds, with flat segments near the top and bottom.",
-      "caption": "Breadboard receiver, scope_20.csv, CH1. The 0–5 ms window reaches 3.16 V and repeatedly levels near 3.14 V."
+      "caption": "In breadboard export scope_20.csv (CH1), look for the repeated upper plateau near 3.14 V and the labeled 3.16 V sample maximum in the 0–5 ms window. The bench test used the lab laser. The probe point is unconfirmed, and the trace alone cannot locate where the signal first flattened."
     },
     "evidence": [
       {
         "path": "assets/evidence/portfolio/breadboard.svg",
         "label": "View the receiver time trace",
-        "kind": "Breadboard receiver, scope_20.csv, CH1. The 0–5 ms window reaches 3.16 V and repeatedly levels near 3.14 V."
+        "kind": "In breadboard export scope_20.csv (CH1), look for the repeated upper plateau near 3.14 V and the labeled 3.16 V sample maximum in the 0–5 ms window. The bench test used the lab laser. The probe point is unconfirmed, and the trace alone cannot locate where the signal first flattened."
       },
       {
         "path": "assets/evidence/portfolio/downloads/scope_20.csv",
@@ -99,59 +99,59 @@
     "title": "Why did the first receiver board fail?",
     "milestone": "Lab 3, Milestone 3",
     "status": "Replacement assembled and tested",
-    "summary": "The first populated board gave us a steady line. I found the reference-ground error in KiCad, rerouted the board, and sent it out again with a week left.",
-    "problem": "My lab partner and I populated and tested the class-order board. We expected peaks on the scope and got a steady line. A classmate pointed out that the display was unexpected. After some bench troubleshooting I went back to the schematic.",
-    "contribution": "I found the incorrect ground connections and corrected the schematic and routing that evening. I chose to reorder the board. My lab partner and I soldered and tested the replacement together.",
-    "result": "The replacement arrived one day before the deadline. On the retest we saw peaks at the intended frequencies. The saved receiver trace, r26.csv, has peaks near 1,250, 2,000, and 3,636 Hz.",
-    "demonstrates": "I traced the failure from a bench symptom to the schematic and made the layout changes needed to repair it.",
+    "summary": "I traced the first board’s steady output to signals tied to the wrong reference voltage. My lab partner and I assembled and retested the board I rerouted.",
+    "problem": "We moved the laser tag receiver from the breadboard onto a fabricated board and expected to see player-tone peaks. My lab partner and I populated and tested the class-order board, but the scope showed a steady line. A classmate called attention to the display, and after checking the bench setup I went back to the KiCad schematic.",
+    "contribution": "My lab partner and I drew the KiCad schematic together, and I laid out the PCB with input from my partner. I traced the fault from the schematic to the routed pins, corrected the connections, and chose to reorder. My lab partner and I soldered and tested the replacement together.",
+    "result": "The replacement arrived one day before the deadline. On the retest, the receiver spectrum showed peaks near 1,250, 2,000, and 3,636 Hz. In the saved r26.csv capture, even the weakest player peak (355 mV RMS) stands 207 mV above the largest bin outside the player-tone bands.",
+    "demonstrates": "I traced a bench symptom to specific PCB connections, weighed repair options on a deadline, and used the retest to check whether the receiver recovered the player tones.",
     "approach": [
-      "U1 pins 3 and 5 and the twin-T shunt returns were on GND. I moved those returns to /vgnd, the intended reference near 1.65 V. U1 pin 4 stayed on GND. An amplifier referenced to 0 V on a single 3.3 V supply has almost no room to swing below its bias point.",
-      "With a week left, I considered cutting traces, asking the BYU shop, and reordering from JLCPCB. I expected the tight routing and a possible shop queue to make a local turnaround uncertain, so I reordered."
+      "Tracing U1 pins 3 and 5 and the twin-T shunt returns through KiCad led me to circuit ground (GND, 0 V). These connections belonged on the mid-supply reference (/vgnd, about 1.65 V), which gives the signal room to swing in both directions on a 3.3 V supply. I rerouted those connections to /vgnd. U1 pin 4 stayed on GND as the amplifier’s negative supply pin.",
+      "With a week left, I considered cutting traces and rewiring by hand, asking the BYU shop, or reordering from JLCPCB. Given the tight routing and the uncertain shop turnaround, I chose to reroute and reorder."
     ],
     "limitations": [
-      "The board test used the four-pin connector (3.3 V, GND, RX, TX). The exact scope probe point, optical distance and drive, and analog acquisition bandwidth are unconfirmed.",
-      "The three-tone spread describes the saved capture. A fixed-input sweep and a source-off trace would be needed to measure small-signal gain variation and the noise floor."
+      "The board test used the four-pin connector (3.3 V, GND, RX, TX). The exact scope probe point and reference, optical distance and drive, scope range, and analog bandwidth are unconfirmed.",
+      "The corrected board also changed the receiver test point connection. The retest shows the repaired board could recover the tones under the saved test conditions. The 2.35 dB rectangular-window spread (0.94 dB with a Hann window) depends on the capture and window. Gain variation needs a fixed-input sweep, and noise floor needs a source-off capture."
     ],
-    "learning": "Before I order another board, I’ll compare KiCad against the SPICE model and trace each ground connection to its actual reference, including the op-amp inputs and filter returns.",
-    "nextStep": "Before fabrication, compare each bias and ground net across the simulation, schematic, and PCB. On the bench, record the input reference and the stimulus at each test.",
+    "learning": "I can now follow a bias connection from the model through the schematic to the physical pin. On the next board I’ll make that check before ordering and document the input for the retest.",
+    "nextStep": "Before fabrication, verify each bias and ground net against the simulation, schematic, and routed pads. On the bench, record the stimulus, distance, and probe reference with each capture.",
     "verification": "The original and replacement KiCad boards show the changes at U1 pins 3 and 5, R8 pad 2, and the C5 and C13 returns. U1 pin 4 stays on GND. The replacement also joins the receiver test point J8 to RX at J3.",
     "media": {
       "src": "assets/evidence/portfolio/receiver-detail.jpg",
       "alt": "Close-up of the replacement PCB with its through-hole components installed.",
-      "caption": "The assembled replacement receiver board."
+      "caption": "The assembled replacement board is the hardware that produced the r26.csv receiver capture. The schematic and routing details show where the reference connections changed."
     },
     "secondaryMedia": [
       {
         "src": "assets/evidence/portfolio/schematic-markup.jpg",
         "alt": "Receiver schematic with the two op-amp input references and twin-T shunt returns highlighted.",
-        "caption": "Highlighted on the schematic: U1 pins 3 and 5 and the twin-T shunt returns."
+        "caption": "In the highlighted schematic, follow the pink marks at U1 pins 3 and 5 and the twin-T shunt returns. The class-order board tied these points to 0 V. The replacement ties them to the 1.65 V reference."
       },
       {
         "src": "assets/evidence/portfolio/routing-markup.jpg",
         "alt": "Board layout with red markup tracing the corrected virtual-ground connections.",
-        "caption": "Red markup follows the revised /vgnd routing."
+        "caption": "Follow the red markup on the replacement layout from the amplifier reference pins to the twin-T returns. This is the revised /vgnd connection."
       },
       {
         "src": "assets/evidence/portfolio/pcb-spectrum.svg",
         "alt": "Replacement receiver spectrum showing peaks near 1250, 2000, 3636, and 6000 hertz.",
-        "caption": "Replacement PCB, r26.csv, CH1. Displayed range 0–12 kHz. The peak search uses the full 0–50 kHz analysis band."
+        "caption": "Look for the three marked player-tone peaks in the r26.csv CH1 spectrum from the replacement board. The weakest is about 355 mV RMS. The full-record rectangular FFT is shown through 12 kHz, with peaks searched through 50 kHz. Optical distance and the exact probe point are unconfirmed."
       }
     ],
     "evidence": [
       {
         "path": "assets/evidence/portfolio/schematic-markup.jpg",
         "label": "View the highlighted schematic",
-        "kind": "Highlighted returns on the receiver schematic."
+        "kind": "In the highlighted schematic, follow the pink marks at U1 pins 3 and 5 and the twin-T shunt returns. The class-order board tied these points to 0 V. The replacement ties them to the 1.65 V reference."
       },
       {
         "path": "assets/evidence/portfolio/routing-markup.jpg",
         "label": "View the routing markup",
-        "kind": "Red markup follows the revised /vgnd routing."
+        "kind": "Follow the red markup on the replacement layout from the amplifier reference pins to the twin-T returns. This is the revised /vgnd connection."
       },
       {
         "path": "assets/evidence/portfolio/pcb-spectrum.svg",
         "label": "View the replacement receiver spectrum",
-        "kind": "Replacement PCB, r26.csv, CH1. Displayed range 0–12 kHz. The peak search uses the full 0–50 kHz analysis band."
+        "kind": "Look for the three marked player-tone peaks in the r26.csv CH1 spectrum from the replacement board. The weakest is about 355 mV RMS. The full-record rectangular FFT is shown through 12 kHz, with peaks searched through 50 kHz. Optical distance and the exact probe point are unconfirmed."
       },
       {
         "path": "assets/evidence/portfolio/downloads/r26.csv",
@@ -181,32 +181,32 @@
     "title": "Can a model predict the transmitter LED current?",
     "milestone": "Lab 4",
     "status": "Forward I–V fit and two-load bench comparison",
-    "summary": "A fit to the oscilloscope sweep predicted 10.81 and 113.26 mA for two 5 V loads. The recorded bench readings were 11.0 and 116.0 mA.",
-    "problem": "We wanted a forward model of the transmitter LED so we could choose a resistor for a target DC current. A high-side PMOS varied the sweep current, and a nominal 10 Ω resistor converted it into a voltage the scope could measure.",
-    "contribution": "My lab partner and I shared the bench work. I identified two damaged resistors while we were troubleshooting.",
-    "result": "A fit based on the scope sweep predicts 10.81 mA with 270 Ω and 113.26 mA with 22 Ω at 5.0 V. The lab report records 11.0 and 116.0 mA for those loads.",
-    "demonstrates": "I used a current-sense resistor and two ground-referenced channels to characterize the LED and compare a circuit model with bench measurements.",
+    "summary": "The LED’s measured current–voltage curve gave us a way to choose a series resistor. A scope-only fit came within about 2.4% of the recorded current at both 5.0 V loads.",
+    "problem": "The transmitter’s LED sends the pulses that the laser tag receiver detects. To choose a series resistor for a target current, we needed to know how much voltage the LED drops as the current changes.",
+    "contribution": "My lab partner and I shared the LED sweep and bench testing. While we were troubleshooting, I identified two damaged resistors.",
+    "result": "At 5.0 V the scope-only fit predicts 10.81 mA with 270 Ω and 113.26 mA with 22 Ω. The Lab 4 report records 11.0 and 116.0 mA, respectively. The 22 Ω comparison checks the fit within the measured range. The 270 Ω comparison is an extrapolation below it.",
+    "demonstrates": "I checked components during troubleshooting and learned to turn two scope voltages into the current and voltage a diode model needs.",
     "approach": [
-      "The lab report maps CH2 to the LED anode and CH1 to the cathode above the sense resistor. The Qucs-S test circuit shows the same series path. Both probe references are circuit ground.",
-      "I used the mean CH1 voltage from two quiet intervals as its zero-current offset. Subtracting that offset affects both I = corrected CH1 / 10 Ω and VLED = CH2 − corrected CH1."
+      "A high-side PMOS swept current through the LED and a nominal 10 Ω sense resistor. With both probes referenced to ground, CH2 measured the LED anode and CH1 measured its cathode at the top of the resistor.",
+      "Subtract the quiet CH1 baseline from the sense reading. Divide the corrected CH1 voltage by 10 Ω to get current, and subtract it from CH2 to get the voltage across the LED. The scope-only fit uses 20 ms averages of these pairs. At each 5.0 V load, the predicted current is where the fitted LED drop plus the resistor drop adds up to 5.0 V."
     ],
     "limitations": [
-      "The saved F1 values do not match CH2 − CH1, so the analysis uses the raw voltage channels. The fitted sense resistor’s measured value and any independent CH2 zero check were unavailable.",
-      "The 270 Ω prediction extrapolates below the fit range. The sweep alone sets this fit and baseline. The original bench-calibration sequence is unknown."
+      "The instrument’s saved F1 trace disagrees with CH2 minus CH1, so the fit uses the raw channels. The measured sense resistance and an independent CH2 zero check are unavailable.",
+      "The two reported currents serve as a bench comparison. They were excluded from the new fit and baseline calculation. The original bench calibration sequence is unknown."
     ],
-    "learning": "An offset on the sense channel shifts the current and the calculated LED voltage. I would record a scope zero before the sweep and measure the sense resistor before fitting a model.",
-    "nextStep": "Record both channels with the LED off, measure the fitted sense resistor, and take a fresh DC point for comparison.",
-    "verification": "The bench points come from the Lab 4 report. For the new fit, CH1 was zeroed using the mean of the quiet −1.137 to −1.000 s and −0.200 to +0.150 s intervals. The model was fitted to 20 ms means over the forward ramp.",
+    "learning": "The two comparisons give me some confidence in using the curve to choose a resistor near the tested conditions. The sense-channel offset affects both calculated quantities, so next time I would check both scope zeroes and measure the sense resistor before fitting.",
+    "nextStep": "Record both channels with the LED off, measure the sense resistor, and take a fresh DC point near the low-current operating point.",
+    "verification": "The bench readings are recorded on page 8 of the Lab 4 report. The new fit zeroes CH1 with the mean from −1.137 to −1.000 s and −0.200 to +0.150 s, then uses 20 ms means over the −0.800 to −0.280 s forward ramp.",
     "media": {
       "src": "assets/evidence/portfolio/led-iv.svg",
       "alt": "LED current versus voltage with raw samples, 20 millisecond averages, and a fitted curve.",
-      "caption": "Forward I–V from scope_0.csv. The fit uses 20 ms averages from the stable forward ramp. The averaged fit range is 17–142 mA."
+      "caption": "In the scope_0.csv sweep, the red fit follows the teal 20 ms averages over approximately 17–142 mA using the nominal 10 Ω sense resistor. The 22 Ω prediction at 5.0 V is inside that range. The 270 Ω prediction is below the plotted fit range. The measured sense resistance and a separate CH2 zero check are unavailable."
     },
     "evidence": [
       {
         "path": "assets/evidence/portfolio/led-iv.svg",
         "label": "View the reconstructed LED I–V curve",
-        "kind": "Forward I–V from scope_0.csv. The fit uses 20 ms averages from the stable forward ramp. The averaged fit range is 17–142 mA."
+        "kind": "In the scope_0.csv sweep, the red fit follows the teal 20 ms averages over approximately 17–142 mA using the nominal 10 Ω sense resistor. The 22 Ω prediction at 5.0 V is inside that range. The 270 Ω prediction is below the plotted fit range. The measured sense resistance and a separate CH2 zero check are unavailable."
       },
       {
         "path": "assets/evidence/portfolio/downloads/scope_0.csv",

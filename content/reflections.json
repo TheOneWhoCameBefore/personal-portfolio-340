@@ -3,18 +3,18 @@
   "semester": "Fall 2026",
   "revisionDate": "2026-12-04",
   "paragraphs": [
-    "I started the semester thinking about filters and op-amp stages mostly in isolation. By the PCB build I could follow a signal through the receiver, use the scope to check what a stage was doing, and look for the same connections in Qucs-S and KiCad. The first board’s flat line showed me how much can change when a reference node is translated into hardware.",
-    "Before the next order, I’ll compare the KiCad schematic against the SPICE model one ground connection at a time. In this receiver, the op-amp reference inputs and the twin-T returns belong on the virtual ground. The negative supply pin belongs on circuit ground."
+    "At the start of the semester I thought about filters and op-amp stages mostly in isolation. When the first receiver board gave us a steady line, I could follow the signal on the bench, then trace the bias connections from the Qucs-S model through the KiCad schematic to the routed pins.",
+    "Before I place another board order, I’ll write down the intended voltage at each reference node and check it in the simulation, schematic, and routed pads. For this receiver I would check that U1 pins 3 and 5 and the twin-T returns reach the 1.65 V reference, and that U1 pin 4 reaches circuit ground."
   ],
   "nextStep": "I want to get more comfortable designing with MOSFETs. The LED sweep gave me a circuit where I can compare how a gate-voltage change affects current on the bench and in SPICE.",
   "aims": [
     {
       "name": "Intellectually Enlarging",
-      "paragraph": "I could estimate the notch from the resistor and capacitor values and then check it at two nodes in ngspice. The result also showed me what I still needed to test. The twin-T rejected 20 kHz in the model, while the full receiver had more variation across the player band than I wanted."
+      "paragraph": "I used the resistor and capacitor values to estimate the notch frequency, then checked the filter between two nodes in ngspice. Reading the full receiver response against the 3 dB player-band target showed me how to check two design requirements separately and what still needed testing on the bench."
     },
     {
       "name": "Character Building",
-      "paragraph": "I’m glad my lab partner and I stuck with the board after the first test. I took responsibility for the schematic and reroute, and we assembled and tested the replacement together. It feels good to know that my lab partner and I put effort into designing something that actually works in the real world."
+      "paragraph": "When the first board failed, I took responsibility for finding the incorrect connections and rerouting them with a week left. My lab partner and I made time to assemble and retest the replacement when it arrived the day before the deadline. It feels good to know that my lab partner and I put effort into designing something that actually works in the real world."
     }
   ],
   "aimSource": {
@@ -23,11 +23,16 @@
   },
   "revision": {
     "heading": "Revision after measurement feedback",
-    "source": "Instructor feedback reported by Joshua Svenson and November author review",
-    "paragraph": "My professor asked for clearer evidence of signal level, noise, and flatness. Pages 3 and 5 now identify each receiver capture and give the spectral peaks and three-tone spread. The breadboard trace uses the CSV’s sample maximum, and the PCB results use the replacement board’s own capture."
+    "source": "Instructor feedback reported by Joshua Svenson",
+    "paragraph": "My professor asked for clearer evidence of signal level, noise, and flatness. I now identify each receiver capture and explain its player-tone levels and spread. A source-off measurement would establish the noise floor, and a controlled input sweep would show gain variation."
   },
   "ai": {
     "tool": "Codex",
-    "disclosure": "AI: Codex helped plan and format the portfolio, analyze and plot lab data, and edit the writing. I checked and edited the November artifacts, profile, and reflection, and corrected which board each capture came from."
+    "disclosure": "AI: Codex helped plan and format the portfolio, rerun circuit simulations, analyze and plot saved lab data, and revise the artifact and reflection drafts. I checked and edited the November artifacts, profile, and reflection, corrected contribution and measurement wording, and identified which hardware produced the receiver captures."
+  },
+  "authorReview": {
+    "heading": "Corrections from my review",
+    "source": "Joshua Svenson’s November 10 author review and December capture identification",
+    "paragraph": "In November I checked the descriptions of my work and corrected the breadboard peak from the axis limit to the saved sample maximum. I also clarified which hardware produced the receiver captures. The breadboard result uses scope_20.csv and the replacement-board result uses r26.csv."
   }
 }
