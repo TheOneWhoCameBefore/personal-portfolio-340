@@ -1,0 +1,53 @@
+* Qucs 26.1.1  /mnt/j/Documents/Classes/ecen340/Lab 3/milestone1/Lab03.sch
+.INCLUDE "/tmp/.mount_qucsIFPMLg/usr/share/qucs-s/xspice_cmlib/include/ngspice_mathfunc.inc"
+.INCLUDE "/mnt/j/Documents/Classes/ecen340/MCP6001.lib"
+V1 VDC vn DC 3.3 SIN(3.3 30M 1481 0 0 0) AC 30M ACPHASE 0
+C1 0 vp  1M 
+C3 0 vp  1000N 
+C4 vn 0  1000N 
+C2 vn 0  1M 
+R3 0 vp  10K tc1=0.0 tc2=0.0 
+R4 vn 0  10K tc1=0.0 tc2=0.0 
+D1 in VDC DMOD_D1 AREA=1.0
+.MODEL DMOD_D1 D (Is=1.2P N=2 Cj0=10F M=0.5 Vj=0.7 Fc=0.5 Rs=0.0 Tt=0.0P Kf=0.0 Af=1.0 Bv=10 Ibv=1M Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+R2 vp _net0  200 tc1=0.0 tc2=0.0 
+R15 VDC _net0  22 tc1=0.0 tc2=0.0 
+C14 vn _net0  680U 
+In1 VDC in  DC 1M SIN(1M 0 0 0 0 0) AC 0 ACPHASE 0
+In2 VDC in  DC 0 SIN(0 400N 100 0 0 0) AC 400N ACPHASE 0
+In3 VDC in  DC 0 SIN(0 400N 20000 0 0 0) AC 400N ACPHASE 0
+Is VDC in  DC 0 SIN(0 40N 2000 0 0 0) AC 40N ACPHASE 0
+XX3  0 _net1 vp vn s1_out MCP6001 
+XX4  0 _net2 vp vn out MCP6001 
+R1 vn in  2.7K tc1=0.0 tc2=0.0 
+C10 in _net3  6.8N 
+R12 _net3 _net1  10K tc1=0.0 tc2=0.0 
+R11 _net1 s1_out  2.2MEG tc1=0.0 tc2=0.0 
+C11 _net1 s1_out  3P 
+C12 notch_out _net4  9.1N 
+R13 _net4 _net2  10K tc1=0.0 tc2=0.0 
+R14 _net2 out  2.2MEG tc1=0.0 tc2=0.0 
+C13 _net2 out  3P 
+R16 s1_out _net5  796 tc1=0.0 tc2=0.0 
+R17 _net5 notch_out  796 tc1=0.0 tc2=0.0 
+R18 0 _net6  398 tc1=0.0 tc2=0.0 
+C15 _net5 0  20N 
+C16 s1_out _net6  10N 
+C17 _net6 notch_out  10N 
+
+.control
+
+tran 2.08333e-08 0.005 0 
+let Voutmax = maximum(V(out))
+let Voutmin = minimum(V(out))
+let Voutpp = Voutmax - Voutmin
+let Vinmax = maximum(V(in))
+let Vinmin = minimum(V(in))
+let Vinpp = Vinmax - Vinmin
+write spice4qucs.tr1.plot v(VDC) v(in) v(notch_out) v(out) v(s1_out) v(vn) v(vp) Voutmax Voutmin Voutpp Vinmax Vinmin Vinpp
+destroy all
+reset
+
+exit
+.endc
+.END

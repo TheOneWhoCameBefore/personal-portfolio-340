@@ -1,0 +1,2 @@
+# Preserve original instrument exports for byte-level evidence verification.
+*.csv -text

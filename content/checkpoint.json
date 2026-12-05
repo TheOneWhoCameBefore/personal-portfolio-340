@@ -1,0 +1,73 @@
+{
+  "draftDate": "2026-11-09",
+  "due": "2026-11-10T22:00:00-07:00",
+  "deadlineTimeZone": "America/Denver (client context; portal timezone not separately checked)",
+  "submitted": false,
+  "localValidation": true,
+  "aiDisclosure": "AI: Codex \u2014 used it to organize evidence, plot lab data, format the portfolio, and revise writing; I checked and edited the artifacts, profile, and reflections.",
+  "criteria": [
+    {
+      "criterion": "Professional introduction / target direction",
+      "status": "Ready",
+      "remaining": "Confirmed BYU Computer Engineering, expected 2028, systems engineering interest."
+    },
+    {
+      "criterion": "Organized navigation / table of contents",
+      "status": "Ready",
+      "remaining": "Seven pages checked at desktop, 390 px, and 320 px; keyboard navigation and visible focus pass targeted checks."
+    },
+    {
+      "criterion": "Four distinct EC EN 340 artifacts",
+      "status": "Ready",
+      "remaining": "Four distinct records with source-derived views and cleared source downloads; no duplicate-export padding."
+    },
+    {
+      "criterion": "Problem, contribution, result, demonstrated ability",
+      "status": "Partial",
+      "remaining": "All four have explanations; Joshua must check wording and measurement interpretation."
+    },
+    {
+      "criterion": "Revision based on actual feedback",
+      "status": "Documented",
+      "remaining": "Actual author review and requested revisions are identified; no peer/instructor feedback is claimed."
+    },
+    {
+      "criterion": "Design Journey / growth since semester start",
+      "status": "Ready",
+      "remaining": "Manually reviewed reflection and next learning step incorporated."
+    },
+    {
+      "criterion": "Connection to at least one BYU Aim",
+      "status": "Ready",
+      "remaining": "Intellectually Enlarging connection grounded in lab evidence; official BYU policy cited."
+    },
+    {
+      "criterion": "Employer readability / developing mastery",
+      "status": "Partial",
+      "remaining": "Clear summaries and original evidence; quantitative claims and hardware limits remain explicit."
+    },
+    {
+      "criterion": "Meaningful, consistent effort",
+      "status": "Partial",
+      "remaining": "Current-semester lab stages preserved; keep genuine dates and revision records."
+    },
+    {
+      "criterion": "Reviewer files and link access",
+      "status": "Partial",
+      "remaining": "All local files/links and browser checks pass. Remote reviewer or course-upload access remains untested."
+    },
+    {
+      "criterion": "Timely submission",
+      "status": "Unverified",
+      "remaining": "Due November 10, 2026, 10 p.m.; upload file(s) or a website link. Not submitted."
+    },
+    {
+      "criterion": "Accurate AI disclosure / personal checking",
+      "status": "Ready",
+      "remaining": "Required one-line format identifies Codex assistance and Joshua's manual checks/edits."
+    }
+  ],
+  "contentDate": "2026-11-10",
+  "submissionPrepared": true,
+  "authorReviewDate": "2026-11-10"
+}

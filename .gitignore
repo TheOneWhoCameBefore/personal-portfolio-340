@@ -1,0 +1,26 @@
+/site/
+/tmp/
+/.netlify/
+/.codex/
+/.agents/
+/.aws/
+.env
+.env.*
+__pycache__/
+*.pyc
+
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf
+!/output/pdf/Joshua-Svenson-Checkpoint-2-Submission.pdf
+
+/review/*
+!/review/final-measurements.json
+!/review/final-pdf-validation.json
+!/review/final-submission-review.md
+!/review/submission-readiness-2026-11-10.md
+
+# Selected analysis inputs are tracked individually. Keep the bulk course archive local.
+/Resources/
+/assets/evidence/final/

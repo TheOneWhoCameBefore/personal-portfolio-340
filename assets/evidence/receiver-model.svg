@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Receiver model topology</title><desc id="desc">Source-derived two-stage active receiver and twin-T network. Circuit connections and values are extracted from the original netlist; no simulation rerun.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#18332f}.title{font-size:30px;font-weight:700}.sub{font-size:18px;fill:#4d625f}.label{font-size:18px}.small{font-size:16px;fill:#4d625f}.axis{font-size:18px;fill:#4d625f}</style>
+<rect width="1200" height="720" fill="#f7f8f5"/>
+<text x="54" y="55" class="title" >Receiver model topology</text>
+<text x="54" y="90" class="sub" >Connections and component values extracted from the original Qucs/ngspice netlist</text>
+<rect x="60" y="160" width="330" height="260" rx="10" fill="#fff" stroke="#bed0c6" stroke-width="2"/>
+<text x="82" y="200" class="title" style="font-size:23px">Active stage 1</text>
+<text x="82" y="232" class="sub" >XX3 / MCP6001</text>
+<text x="82" y="278" class="label" >Input: C10 6.8N + R12 10K</text>
+<text x="82" y="310" class="label" >Feedback: R11 2.2MEG</text>
+<text x="82" y="342" class="label" >Parallel feedback: C11 3P</text>
+<text x="82" y="374" class="label" >Output node: s1_out</text>
+<rect x="435" y="160" width="330" height="260" rx="10" fill="#fff" stroke="#bed0c6" stroke-width="2"/>
+<text x="457" y="200" class="title" style="font-size:23px">Twin-T network</text>
+<text x="457" y="232" class="sub" >s1_out to notch_out</text>
+<text x="457" y="278" class="label" >R16 / R17: 796 / 796</text>
+<text x="457" y="310" class="label" >R18: 398</text>
+<text x="457" y="342" class="label" >C15: 20N</text>
+<text x="457" y="374" class="label" >C16 / C17: 10N / 10N</text>
+<rect x="810" y="160" width="330" height="260" rx="10" fill="#fff" stroke="#bed0c6" stroke-width="2"/>
+<text x="832" y="200" class="title" style="font-size:23px">Active stage 2</text>
+<text x="832" y="232" class="sub" >XX4 / MCP6001</text>
+<text x="832" y="278" class="label" >Input: C12 9.1N + R13 10K</text>
+<text x="832" y="310" class="label" >Feedback: R14 2.2MEG</text>
+<text x="832" y="342" class="label" >Parallel feedback: C13 3P</text>
+<text x="832" y="374" class="label" >Output node: out</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#176d87"/></marker></defs>
+<path d="M390 290H430" stroke="#176d87" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M765 290H805" stroke="#176d87" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="60" y="480" class="title" style="font-size:23px">Model details</text>
+<text x="60" y="520" class="label" >Source terms include 100 Hz, 2 kHz, and 20 kHz. The netlist requests a 5 ms transient analysis.</text>
+<text x="60" y="554" class="label" >Values retain SPICE notation: K = kilo, MEG = mega, N = nano, P = pico.</text>
+<text x="60" y="608" class="small" >Two amplifiers are modeled individually using the MCP6001/2/4 macromodel family; the PCB uses an MCP6002.</text>
+<text x="60" y="636" class="small" >Topology view omits bias/supply circuitry. It is an extracted explanation, not a full schematic or new simulation result.</text>
+<text x="60" y="664" class="small" >The topology view records model structure and values; laboratory measurements are separate evidence.</text>
+</svg>

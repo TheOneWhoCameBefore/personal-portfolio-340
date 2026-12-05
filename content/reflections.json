@@ -1,0 +1,33 @@
+{
+  "title": "Design Journey",
+  "semester": "Fall 2026",
+  "revisionDate": "2026-12-04",
+  "paragraphs": [
+    "I started the semester thinking about filters and op-amp stages mostly in isolation. By the PCB build I could follow a signal through the receiver, use the scope to check what a stage was doing, and look for the same connections in Qucs-S and KiCad. The first board’s flat line showed me how much can change when a reference node is translated into hardware.",
+    "Before the next order, I’ll compare the KiCad schematic against the SPICE model one ground connection at a time. In this receiver, the op-amp reference inputs and the twin-T returns belong on the virtual ground. The negative supply pin belongs on circuit ground."
+  ],
+  "nextStep": "I want to get more comfortable designing with MOSFETs. The LED sweep gave me a circuit where I can compare how a gate-voltage change affects current on the bench and in SPICE.",
+  "aims": [
+    {
+      "name": "Intellectually Enlarging",
+      "paragraph": "I could estimate the notch from the resistor and capacitor values and then check it at two nodes in ngspice. The result also showed me what I still needed to test. The twin-T rejected 20 kHz in the model, while the full receiver had more variation across the player band than I wanted."
+    },
+    {
+      "name": "Character Building",
+      "paragraph": "I’m glad my lab partner and I stuck with the board after the first test. I took responsibility for the schematic and reroute, and we assembled and tested the replacement together. It feels good to know that my lab partner and I put effort into designing something that actually works in the real world."
+    }
+  ],
+  "aimSource": {
+    "title": "BYU, Aims of a BYU Education",
+    "url": "https://policy.byu.edu/view/aims-of-a-byu-education"
+  },
+  "revision": {
+    "heading": "Revision after measurement feedback",
+    "source": "Instructor feedback reported by Joshua Svenson and November author review",
+    "paragraph": "My professor asked for clearer evidence of signal level, noise, and flatness. Pages 3 and 5 now identify each receiver capture and give the spectral peaks and three-tone spread. The breadboard trace uses the CSV’s sample maximum, and the PCB results use the replacement board’s own capture."
+  },
+  "ai": {
+    "tool": "Codex",
+    "disclosure": "AI: Codex helped plan and format the portfolio, analyze and plot lab data, and edit the writing. I checked and edited the November artifacts, profile, and reflection, and corrected which board each capture came from."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Engineering Portfolio",
+  "term": "Fall 2026",
+  "date": "December 4, 2026",
+  "dateISO": "2026-12-04",
+  "due": "December 10, 2026 at 10:00 p.m. MST",
+  "pdf": "Joshua-Svenson-ECEN340-Final-Portfolio.pdf",
+  "cover": {
+    "src": "assets/evidence/portfolio/receiver-boards.jpg",
+    "alt": "Two assembled receiver boards. The working replacement is on the left and the failed class-order board is on the right.",
+    "caption": "Left, the working replacement. Right, the first board from the class order."
+  },
+  "outline": [
+    {
+      "id": "receiver-simulation",
+      "title": "Tuning the receiver in ngspice",
+      "page": 2
+    },
+    {
+      "id": "receiver-breadboard",
+      "title": "Measuring the breadboard receiver",
+      "page": 3
+    },
+    {
+      "id": "receiver-pcb",
+      "title": "Finding the PCB’s ground error",
+      "page": 4
+    },
+    {
+      "id": "pcb-test",
+      "title": "Testing the replacement PCB",
+      "page": 5
+    },
+    {
+      "id": "led-characterization",
+      "title": "Measuring the transmitter LED",
+      "page": 6
+    },
+    {
+      "id": "design-journey",
+      "title": "Design Journey",
+      "page": 7
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Joshua Svenson",
+  "program": "Computer Engineering",
+  "school": "Brigham Young University",
+  "graduation": "Expected 2028",
+  "interest": "Systems engineering",
+  "introduction": "I’m a computer engineering student at Brigham Young University and expect to graduate in 2028. I’m interested in systems engineering, especially how a decision in one part of a system shows up somewhere else.",
+  "about": "This semester that meant following a laser tag receiver from a SPICE model to a breadboard and then onto two versions of a PCB. I also measured the transmitter LED to see how well a diode model could predict its current.",
+  "contact": {
+    "email": null,
+    "github": null,
+    "linkedin": null
+  },
+  "draftDate": "2026-11-09",
+  "revisionDate": "2026-12-04"
+}

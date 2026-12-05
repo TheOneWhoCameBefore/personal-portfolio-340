@@ -1,0 +1,237 @@
+{
+  "sources": {
+    "breadboard_receiver": {
+      "path": "Resources/google drive export/Lab 3 Milestone 2/scope_20.csv",
+      "sha256": "b2ee99463fb4647be408c69a955787c0790118274b9ad46615e55f7e1264024c"
+    },
+    "pcb_receiver": {
+      "path": "assets/evidence/final/r26.csv",
+      "sha256": "9f40d0ac03f1269ca96b07e9e7577c17bcd59f54daa3a536a9d10cac000dd846"
+    },
+    "breadboard_transmitter": {
+      "path": "assets/evidence/final/scope_17.csv",
+      "sha256": "0b4b82cb2fa2a2ddae14bd227b30439cace9dc389f5dfc276321d81f5f35bb6c"
+    },
+    "pcb_transmitter": {
+      "path": "assets/evidence/final/trans23.csv",
+      "sha256": "8906af9dbacc57ef810df07d86093a12861263ab5ea965ee56f8af4646957a19"
+    },
+    "led_sweep": {
+      "path": "Resources/google drive export/Lab 4/scope_0.csv",
+      "sha256": "6507d1d50f86c0c11a48e9c5a034ebd7b24f4d086c0bf11dcbf5c75e84a1882e"
+    }
+  },
+  "simulation": {
+    "ngspice": "45.2 (KiCad 9)",
+    "ac_input_a": 4e-08,
+    "notch_db_at_20000_hz": -77.00169464271367,
+    "passband_hz": [
+      1250,
+      3636
+    ],
+    "modeled_passband_spread_db": 6.672856270942134,
+    "modeled_transimpedance_db_ohm": [
+      151.71457603953309,
+      158.38743231047522
+    ],
+    "transient_duration_s": 0.005,
+    "transient_vpp_rel_vgnd": 3.215967943383361,
+    "vendor_sha256": "caf207dea4a8fdd3fe41bdb7b1472bf3d3bbe16a84e2960b7f984203142ea42b"
+  },
+  "breadboard_receiver": {
+    "samples": 49969,
+    "range_s": [
+      -0.245,
+      0.25468
+    ],
+    "mean_v": 1.5717550645490206,
+    "display_fft": {
+      "end_hz": 9999.8,
+      "max_v": 0.3968811,
+      "bins_at_max": 19
+    },
+    "window_0_to_5_ms": {
+      "min_v": -0.02738686,
+      "max_v": 3.16482416
+    },
+    "rectangular": {
+      "bin_hz": [
+        1250.7754807981457,
+        1999.2395285077562,
+        3636.2544777763696
+      ],
+      "tone_v_rms": [
+        0.3499560877150828,
+        0.3489058399225144,
+        0.3686168256545267
+      ],
+      "largest_other_hz": 5999.719826292546,
+      "largest_other_v_rms": 0.13532120752066465,
+      "margin_v": 0.21358463240184974,
+      "tone_spread_db": 0.47733832440948504
+    },
+    "hann": {
+      "bin_hz": [
+        1250.7754807981457,
+        1999.2395285077562,
+        3636.2544777763696
+      ],
+      "tone_v_rms": [
+        0.41988265380951934,
+        0.40649181422050923,
+        0.42266148393477415
+      ],
+      "largest_other_hz": 5999.719826292546,
+      "largest_other_v_rms": 0.14199445381684406,
+      "margin_v": 0.26449736040366517,
+      "tone_spread_db": 0.33881738244903714
+    }
+  },
+  "pcb_receiver": {
+    "samples": 49997,
+    "range_s": [
+      -0.36797,
+      0.13199
+    ],
+    "mean_v": 1.5637298287783263,
+    "display_fft": {
+      "end_hz": 4999.9,
+      "max_v": 0.4668281,
+      "bins_at_max": 1
+    },
+    "window_0_to_5_ms": {
+      "min_v": -0.08517588,
+      "max_v": 3.21834168
+    },
+    "rectangular": {
+      "bin_hz": [
+        1250.0750044998874,
+        2000.1200071998198,
+        3636.218173089272
+      ],
+      "tone_v_rms": [
+        0.447601728876133,
+        0.46529026313483096,
+        0.3550910285966166
+      ],
+      "largest_other_hz": 6000.360021599459,
+      "largest_other_v_rms": 0.1485324342211566,
+      "margin_v": 0.20655859437546,
+      "tone_spread_db": 2.347685288781602
+    },
+    "hann": {
+      "bin_hz": [
+        1250.0750044998874,
+        2000.1200071998198,
+        3636.218173089272
+      ],
+      "tone_v_rms": [
+        0.45643034479316374,
+        0.46123009142299976,
+        0.41383677371750266
+      ],
+      "largest_other_hz": 6000.360021599459,
+      "largest_other_v_rms": 0.14719945826165776,
+      "margin_v": 0.2666373154558449,
+      "tone_spread_db": 0.9417710800570843
+    }
+  },
+  "transmitters": {
+    "breadboard_transmitter": {
+      "samples": 50000,
+      "dominant_bin_hz": 2000.0000000000816,
+      "dominant_v_rms": 0.3401058628882628,
+      "channel": "CH1"
+    },
+    "pcb_transmitter": {
+      "samples": 49966,
+      "dominant_bin_hz": 1999.3595645039443,
+      "dominant_v_rms": 0.054417452045946245,
+      "channel": "CH2"
+    }
+  },
+  "led": {
+    "samples": 1316,
+    "sample_hz": 999.9999999999991,
+    "ch1_baseline_v": -0.1568205316973415,
+    "off_samples": 489,
+    "fit_interval_s": [
+      -0.8,
+      -0.28
+    ],
+    "bin_samples": 20,
+    "fit_current_a": [
+      0.016687153169734147,
+      0.14193850316973414
+    ],
+    "fit_coefficients": [
+      2.1594009053224603,
+      0.05033779691328022,
+      3.025157982350607
+    ],
+    "fit_voltage_rmse": 0.027267713374016313,
+    "calculated_model": {
+      "n_at_26mv": 1.9360691120492393,
+      "is_a": 2.341791546984507e-20,
+      "rs_ohms": 3.025157982350607
+    },
+    "max_f1_difference_v": 1.55675,
+    "raw_check": {
+      "t_s": -0.63,
+      "ch1_v": 0.52764,
+      "ch2_v": 3.01508,
+      "led_v": 2.3306194683026584,
+      "current_a": 0.06844605316973415
+    },
+    "bench_comparison": [
+      {
+        "ohms": 270,
+        "measured_a": 0.011,
+        "predicted_a": 0.010814262306784832,
+        "relative_error": -0.01688524483774251,
+        "calculated_dmm_diode_v": 2.0300000000000002
+      },
+      {
+        "ohms": 22,
+        "measured_a": 0.116,
+        "predicted_a": 0.11325928725957038,
+        "relative_error": -0.02362683396922092,
+        "calculated_dmm_diode_v": 2.448
+      }
+    ]
+  },
+  "pcb_nets": {
+    "class_order": {
+      "R1.1": "Net-(J1-Pin_8)",
+      "R1.2": "GND",
+      "J3.1": "/tx",
+      "J3.2": "GND",
+      "J3.3": "/rx",
+      "J3.4": "+3.3V",
+      "J8.1": "/out",
+      "J1.8": "Net-(J1-Pin_8)",
+      "R8.2": "GND",
+      "C13.1": "GND",
+      "U1.3": "GND",
+      "U1.4": "GND",
+      "U1.5": "GND",
+      "C5.1": "GND"
+    },
+    "replacement": {
+      "R1.1": "Net-(J1-Pin_8)",
+      "R1.2": "GND",
+      "J3.1": "/tx",
+      "J3.2": "GND",
+      "J3.3": "/rx",
+      "J3.4": "+3.3V",
+      "J8.1": "/rx",
+      "J1.8": "Net-(J1-Pin_8)",
+      "R8.2": "/vgnd",
+      "C13.1": "/vgnd",
+      "U1.3": "/vgnd",
+      "U1.4": "GND",
+      "U1.5": "/vgnd",
+      "C5.1": "/vgnd"
+    }
+  }
+}

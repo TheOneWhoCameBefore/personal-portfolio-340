@@ -1,0 +1,90 @@
+:root {
+  --ink: #202b2b;
+  --secondary: #49595a;
+  --accent: #17544e;
+  --rule: #ced8d4;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf0ed; font: 16px/1.52 "Segoe UI", Arial, sans-serif; color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; left: 1rem; top: -10rem; background: var(--paper); padding: .7rem; }
+.skip-link:focus { top: .5rem; }
+.submission-document, .submission-toolbar { width: min(52rem, calc(100% - 2rem)); margin: 0 auto; }
+.submission-toolbar { padding: 1rem 0; font-size: .88rem; }
+.submission-page { padding: 2.8rem 3.3rem; margin-bottom: 1.4rem; background: var(--paper); }
+p { margin: 0 0 .75em; }
+h1, h2 { margin: 0 0 .35em; font: 400 2.7rem/1.04 Georgia, serif; letter-spacing: -.035em; }
+h1 { font-size: 4rem; }
+h3 { margin: 1.15em 0 .22em; font-size: 1.04em; line-height: 1.25; color: var(--accent); }
+.submission-kicker { margin: 0 0 .85em; color: var(--accent); font-size: .79em; font-weight: 600; letter-spacing: .08em; }
+.submission-owner { margin: .65em 0 .08em; font-size: 1.23em; font-weight: 600; }
+.submission-education, .cover-date { font-size: .83em; color: var(--secondary); }
+.cover-intro { margin: 1.25em 0 .8em; max-width: 38em; }
+.cover-photo { margin: 1.05em 0 1.8em; }
+.cover-photo img { width: 100%; border-radius: 2px; }
+.submission-contents h2 { font-size: 1.35em; margin-bottom: .45em; }
+.contents-row { display: flex; justify-content: space-between; gap: 1em; padding: .5em 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.contents-row:first-of-type { border-top: 1px solid var(--rule); }
+.contents-row:hover { text-decoration: underline; }
+.contents-page { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.cover-date { margin: 1.4em 0 0; }
+.lead { margin: .65em 0 .95em; font-size: 1.12em; line-height: 1.36; font-weight: 600; }
+figure { margin: .75em 0 1em; }
+figure img { display: block; max-width: 100%; width: 100%; height: auto; }
+figcaption { margin: .42em 0 0; color: var(--secondary); font-size: .82em; line-height: 1.32; }
+.story-intro, .markup, .led-figures { display: grid; gap: 1em; align-items: start; }
+.story-intro { grid-template-columns: 1.46fr 1fr; }
+.story-intro figure { margin: 0; }
+.markup { grid-template-columns: 2.45fr 1fr; }
+.markup figure { margin: .15em 0 .85em; }
+.markup img { height: 12.2em; object-fit: contain; object-position: center; background: #f3f5f3; }
+.led-figures { grid-template-columns: 3fr 1fr; gap: .6em; }
+.led-circuit { padding: .2em .4em; }
+.led-circuit svg { display: block; width: 100%; max-height: 12em; color: var(--accent); font: 12px Arial, sans-serif; }
+table { border-collapse: collapse; width: 100%; margin: .8em 0; font-size: .9em; font-variant-numeric: tabular-nums; }
+th, td { padding: .34em .62em; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child { padding-left: 0; text-align: left; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { border-top: 1px solid var(--rule); color: var(--accent); }
+tbody th { font-weight: 500; }
+.method, .sources { color: var(--secondary); font-size: .83em; line-height: 1.43; }
+.sources { margin-top: .75em; }
+.submission-ai { margin-top: 1.4em; border-top: 1px solid var(--rule); }
+.required-ai { font-size: .9em; }
+
+@media screen and (max-width: 650px) {
+  .submission-page { padding: 1.55rem 1.15rem; }
+  h1 { font-size: 2.85rem; }
+  h2 { font-size: 2rem; }
+  .story-intro, .led-figures { grid-template-columns: 1fr; }
+  .led-circuit { max-width: 13rem; }
+  .markup img { height: auto; }
+  table { font-size: .81em; }
+}
+
+@media print {
+  @page { size: A4; margin: 15mm 16mm 17mm; }
+  body { background: white; font-size: 10.6pt; line-height: 1.42; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .submission-toolbar, .skip-link { display: none; }
+  .submission-document { width: auto; margin: 0; }
+  .submission-page { break-before: page; margin: 0; padding: 0; }
+  .submission-page:first-child { break-before: auto; }
+  h1 { font-size: 43pt; }
+  h2 { font-size: 30pt; }
+  h2, h3 { break-after: avoid; }
+  .lead { font-size: 11.75pt; }
+  .contents-row { padding: .47em 0; }
+  figure, table, tr { break-inside: avoid; }
+  .submission-page > figure:not(.cover-photo) img { max-height: 86mm; object-fit: contain; }
+  .submission-page > figure.cover-photo img { max-height: 66mm; object-fit: cover; }
+  .cover-photo { margin: 1.25em 0 1.8em; }
+  .markup img { height: 52mm; }
+  .detail-photo img { max-height: 38mm; object-fit: cover; }
+  .led-circuit svg { max-height: 51mm; }
+  .sources, .method { font-size: 9pt; }
+  p { orphans: 2; widows: 2; }
+}
+
