@@ -2,7 +2,7 @@
   {
     "id": "receiver-simulation",
     "number": 1,
-    "title": "Tuning the receiver in ngspice",
+    "title": "Can the receiver pick out player tones in simulation?",
     "milestone": "Lab 3, Milestone 1",
     "status": "Small-signal model and transient rerun",
     "summary": "I added a twin-T network between the two amplifier stages to reject 20 kHz lighting interference. The loaded model puts the notch at the intended frequency.",
@@ -48,7 +48,7 @@
   {
     "id": "receiver-breadboard",
     "number": 2,
-    "title": "Measuring the breadboard receiver",
+    "title": "What did we see when we tested the breadboard receiver?",
     "milestone": "Lab 3, Milestone 2",
     "status": "Breadboard receiver capture reanalyzed",
     "summary": "I measured the available resistors and capacitors and recorded the scope captures. The receiver trace reaches 3.16 V in the plotted 5 ms window.",
@@ -96,7 +96,7 @@
   {
     "id": "receiver-pcb",
     "number": 3,
-    "title": "Finding the PCB’s ground error",
+    "title": "Why did the first receiver board fail?",
     "milestone": "Lab 3, Milestone 3",
     "status": "Replacement assembled and tested",
     "summary": "The first populated board gave us a steady line. I found the reference-ground error in KiCad, rerouted the board, and sent it out again with a week left.",
@@ -178,7 +178,7 @@
   {
     "id": "led-characterization",
     "number": 4,
-    "title": "Measuring the transmitter LED",
+    "title": "Can a model predict the transmitter LED current?",
     "milestone": "Lab 4",
     "status": "Forward I–V fit and two-load bench comparison",
     "summary": "A fit to the oscilloscope sweep predicted 10.81 and 113.26 mA for two 5 V loads. The recorded bench readings were 11.0 and 116.0 mA.",

@@ -5,7 +5,7 @@
   "graduation": "Expected 2028",
   "interest": "Systems engineering",
   "introduction": "I’m a computer engineering student at Brigham Young University and expect to graduate in 2028. I’m interested in systems engineering, especially how a decision in one part of a system shows up somewhere else.",
-  "about": "This semester that meant following a laser tag receiver from a SPICE model to a breadboard and then onto two versions of a PCB. I also measured the transmitter LED to see how well a diode model could predict its current.",
+  "about": "A laser tag receiver needs to tell which player fired when a shot hits its light sensor. The transmitter sends pulses of light at a rate that identifies the player. A light sensor called a photodiode turns those pulses into a small electrical current. The receiver has to amplify the player tones and suppress lighting interference near 20 kHz so it can tell the tones apart. My lab partner and I modeled the receiver together, and I added and tuned the filter that targets the interference. We built and tested the receiver on a breadboard and on both fabricated boards. I traced the first board’s failure to connections tied to the wrong voltage, corrected the layout, and ordered a replacement. On the transmitting side, we measured the LED that sends the light pulses to see how well a diode model could predict its current.",
   "contact": {
     "email": null,
     "github": null,

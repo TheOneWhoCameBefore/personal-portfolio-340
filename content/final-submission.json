@@ -5,10 +5,19 @@
   "dateISO": "2026-12-04",
   "due": "December 10, 2026 at 10:00 p.m. MST",
   "pdf": "Joshua-Svenson-ECEN340-Final-Portfolio.pdf",
+  "project": {
+    "title": "Laser tag receiver and transmitter",
+    "artifactOrder": [
+      "receiver-simulation",
+      "receiver-breadboard",
+      "receiver-pcb",
+      "led-characterization"
+    ]
+  },
   "cover": {
     "src": "assets/evidence/portfolio/receiver-boards.jpg",
-    "alt": "Two assembled receiver boards. The working replacement is on the left and the failed class-order board is on the right.",
-    "caption": "Left, the working replacement. Right, the first board from the class order."
+    "alt": "Two assembled laser tag receiver boards. The replacement is on the left and the first board is on the right.",
+    "caption": "The first receiver board (right) showed a steady voltage during testing. The replacement (left) showed the player tones. What changed between the two boards?"
   },
   "outline": [
     {

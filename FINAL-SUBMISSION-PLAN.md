@@ -10,7 +10,7 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 
 | Phase | State | Handoff |
 |---|---|---|
-| 1. Explain the system | Pending | Start with the two PDFs in `output/pdf/`. |
+| 1. Explain the system | Complete | Updated `content/profile.json`, `content/final-submission.json`, and `content/artifacts.json`. All three parsed in PowerShell and Python. The five reader questions and December PDF regression check passed. Phase 2 revises the artifact accounts. Phases 3 and 4 wire the shared opening and sequence into the PDF and site. |
 | 2. Explain the engineering decisions | Pending | Requires the Phase 1 project introduction and outline. |
 | 3. Produce the employer PDF | Pending | Requires the four revised artifact records. |
 | 4. Build the public site | Pending | Requires the reviewed narrative and exported PDF. |
@@ -24,6 +24,25 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 3. Arrange `content/final-submission.json` and the shared project copy around three receiver questions: can the circuit isolate the tones in simulation, what appears when it is built on a breadboard, and why did the first fabricated board fail? Introduce the LED study as a separate question on the emitting side. Use meaningful titles first and course identifiers as secondary references. Keep existing artifact IDs stable for links. Capture the intended reading order and entry point for each medium in this phase’s handoff.
 
 **Test and finish.** Parse every edited JSON file. Read the proposed opening and headings alone, without the course labels. Write down the answers and quote the sentence that supplies each one: What is the system for? What reaches the receiver? What must it reject? What did Joshua do? Where does the LED fit? Revise any answer that depends on prior course knowledge. Deliver the tested source copy for both builders.
+
+### Phase 1 handoff
+
+Both builders can use `content/profile.json` `about` for the project opening and `content/final-submission.json` `cover` for the two-board photograph, alt text, and caption. Use `project.title` for the project heading and resolve `project.artifactOrder` against the stable IDs in `content/artifacts.json`. Use the artifact titles first and milestones as secondary labels.
+
+- **PDF.** Start on the opening spread with Joshua's profile, the project opening, and the board comparison. The contents send readers through receiver simulation, breadboard testing, and the first board's fault and replacement retest as one account. Follow with the transmitter LED study and then Design Journey. The current `outline` describes the exported seven-page December PDF and supplies its page numbers until Phase 3 updates the print outline.
+- **Website.** Feature the board comparison on the home page and link to the project overview at `ecen340/index.html`. Start the overview with the shared opening and photo, then link to the four artifact pages in the same order. Give direct artifact visitors a short system introduction and a route back to the project overview.
+
+Read the project opening, caption, and four headings with the course and milestone labels omitted. All five questions can be answered from the opening.
+
+| Reader question | Answer | Sentence in the opening |
+|---|---|---|
+| What is the system for? | Identify the player who fired a laser tag shot. | “A laser tag receiver needs to tell which player fired when a shot hits its light sensor.” |
+| What reaches the receiver? | Light pulses whose rate identifies the player. The sensor converts them to a small current. | “The transmitter sends pulses of light at a rate that identifies the player.” “A light sensor called a photodiode turns those pulses into a small electrical current.” |
+| What must it reject? | Lighting interference near 20 kHz, so the player tones can be distinguished. | “The receiver has to amplify the player tones and suppress lighting interference near 20 kHz so it can tell the tones apart.” |
+| What did Joshua do? | He modeled the receiver with his partner, added and tuned the filter, shared bench testing, then diagnosed the first board and ordered a revised layout. | “My lab partner and I modeled the receiver together, and I added and tuned the filter that targets the interference.” “We built and tested the receiver on a breadboard and on both fabricated boards.” “I traced the first board’s failure to connections tied to the wrong voltage, corrected the layout, and ordered a replacement.” |
+| Where does the LED fit? | The transmitter LED emits the pulses. The study tested whether a model could predict its current. | “On the transmitting side, we measured the LED that sends the light pulses to see how well a diode model could predict its current.” |
+
+PowerShell `ConvertFrom-Json` and the print builder's Python `read_json` parsed all three edited files. The source check resolved all four IDs in order, verified the original milestone labels and evidence fields, and found the board photo. The existing print cover function rendered the photo caption and all six baseline links. The existing PDF validator passed with its report captured in memory and verified all six named destinations and the measurement sources in the seven-page December PDF. November pages 1–3 and December pages 1–2 were read from text extraction and inspected as Poppler renders. Full rendering checks for the revised PDF and website belong to Phases 3 and 4.
 
 ## Phase 2 — Make the evidence show Joshua’s judgment
 
