@@ -59,9 +59,8 @@ def fft_method(data, source):
     start, end = data["range_s"]
     return p(
         f"{source}, CH1. {data['samples']:,} samples at 100 kS/s, {start * 1000:.2f} to {end * 1000:+.2f} ms."
-        " Mean removed. Rectangular, one-sided RMS spectrum (√2 × |FFT| / N for non-edge bins)."
-        " Peak search from above DC through 50 kHz. The other-peak search excludes ±100 Hz"
-        " around 1,250, 2,000, and 3,636 Hz but includes harmonics.",
+        " Mean removed, rectangular FFT, one-sided RMS (√2 × |FFT| / N for non-edge bins)."
+        " Peak search above DC through 50 kHz. Other bins exclude ±100 Hz around each player tone and include harmonics.",
         "method",
     )
 
@@ -78,6 +77,8 @@ def cover(profile, metadata, outline):
         + p(profile["name"], "submission-owner")
         + p(f'{profile["program"]} · {profile["school"]} · {profile["graduation"]}', "submission-education")
         + p(profile["introduction"], "cover-intro")
+        + f'<h2 class="cover-project">{escape(metadata["project"]["title"])}</h2>'
+        + p(profile["about"])
         + figure(metadata["cover"], "cover-photo")
         + '<nav class="submission-contents" aria-label="Table of contents"><h2>Contents</h2>'
         + contents
@@ -89,9 +90,9 @@ def cover(profile, metadata, outline):
 
 def simulation(entry, artifact):
     return section(entry, artifact["milestone"], "".join((
-        p(artifact["result"], "lead"), figure(artifact["media"]), p(artifact["contribution"]),
-        p(artifact["problem"]), p(artifact["approach"][0]), p(artifact["learning"]),
-        p(artifact["approach"][1] + " " + artifact["limitations"][0], "method"),
+        p(artifact["problem"]), p(artifact["contribution"]), p(artifact["approach"][0]),
+        figure(artifact["media"]), p(artifact["result"]), p(artifact["learning"]),
+        p(artifact["nextStep"]), p(artifact["limitations"][0], "method"),
         p(artifact["verification"], "method"),
         p("Sources · Lab03.sch and the archived Lab 3 Milestone 1 netlist.cir.", "sources"),
     )))
@@ -99,51 +100,49 @@ def simulation(entry, artifact):
 
 def breadboard(entry, artifact, data):
     return section(entry, artifact["milestone"], "".join((
-        p(artifact["result"], "lead"), figure(artifact["media"]),
-        p(artifact["problem"] + " " + artifact["contribution"]),
+        p(artifact["problem"]), p(artifact["contribution"]),
+        figure(artifact["media"]), p(artifact["result"]),
         spectrum_table(data, "Breadboard receiver spectral peaks"),
-        p("The 6 kHz component leaves 214 mV between the smallest player peak and the largest remaining bin. "
-          "I can compare those peaks within this capture. A controlled sweep would be needed to measure gain flatness."),
-        p("I initially read the 3.45 V axis limit as a measured peak. The CSV put it at 3.16 V in this window, "
-          "with an upper plateau near 3.14 V. Locating its cause would take simultaneous stimulus, stage, and rail captures. "
-          "The separate F1 spectrum repeats at 397 mV."),
+        p("The largest bin outside the player-tone bands was 135 mV RMS near 6 kHz, 214 mV below the weakest player peak."),
+        p(artifact["learning"]),
+        p("The saved trace leaves the probe point, optical setup, scope range, and bandwidth unconfirmed. "
+          "Capturing the input, stages, bias, and supply at several drive levels could locate the flattening. "
+          "A fixed-input sweep and source-off capture would establish gain variation and the noise floor.", "method"),
         fft_method(data, "scope_20.csv"),
-        p("Sources · scope_20.csv and Lab 3 report, pp. 7–10. The export is the breadboard receiver. "
-          "Its probe point, distance, scope range, and analog bandwidth are unconfirmed. "
-          "The checkpoint’s scope_17.csv is a transmitter capture.", "sources"),
+        p("Sources · scope_20.csv and Lab 3 report, pp. 7–10. The checkpoint’s scope_17.csv is a transmitter capture.", "sources"),
     )))
 
 
 def pcb_story(entry, artifact):
     return section(entry, artifact["milestone"], "".join((
-        p(artifact["summary"], "lead"),
-        '<div class="story-intro"><div>', p(artifact["problem"]), p("I corrected the schematic and routing that evening."),
-        "</div>", figure(artifact["media"], "detail-photo"), "</div>",
-        '<div class="markup">', figure(artifact["secondaryMedia"][0], "schematic"),
-        figure(artifact["secondaryMedia"][1], "routing"), "</div>",
-        p(artifact["approach"][0]), p(artifact["approach"][1]),
-        p("The replacement arrived one day before the deadline. My lab partner and I soldered it and saw peaks "
-          "at the intended frequencies on the retest."),
-        p("Sources · Class-order and replacement KiCad revisions, board photos, and the routing markup.", "sources"),
+        p(artifact["problem"]), p(artifact["contribution"]), p(artifact["approach"][0]),
+        figure(artifact["secondaryMedia"][0], "schematic"),
+        p(artifact["verification"], "method"),
+        p("Sources · Class-order and replacement KiCad revisions and the marked schematic.", "sources"),
     )))
 
 
-def pcb_test(entry, artifact, data, transmitters):
-    values = data["rectangular"]
+def pcb_layout(artifact):
+    entry = {"id": "pcb-layout", "title": "Rerouting the mid-supply reference"}
+    return section(entry, "Receiver board diagnosis · continued", "".join((
+        p(artifact["approach"][1]),
+        '<div class="board-details">', figure(artifact["secondaryMedia"][1], "routing"),
+        figure(artifact["media"], "detail-photo"), "</div>",
+        p("The retest checked whether the corrected receiver could recover the player tones."),
+        p("Sources · Replacement KiCad revision, routing markup, and assembled board photo.", "sources"),
+    )))
+
+
+def pcb_test(artifact, data, transmitters):
+    entry = {"id": "pcb-test", "title": "Testing the replacement receiver"}
     tx = transmitters["pcb_transmitter"]
-    margin = values["margin_v"] * 1000
-    spread = values["tone_spread_db"]
-    hann = data["hann"]["tone_spread_db"]
-    return section(entry, "Lab 3, Replacement board", "".join((
-        p("The replacement receiver showed three player tones. The smallest was 355 mV RMS. "
-          f"It stood {margin:.0f} mV above the largest bin outside the three tone bands.", "lead"),
-        figure(artifact["secondaryMedia"][2]),
+    return section(entry, "Receiver board diagnosis · continued", "".join((
+        p("My lab partner and I soldered and tested the replacement together. We looked for peaks at the three "
+          "player-tone frequencies to see whether the receiver could recover them after the reroute."),
+        figure(artifact["secondaryMedia"][2]), p(artifact["result"]),
         spectrum_table(data, "Replacement receiver spectral peaks"),
-        p(f"The three-tone spread is {spread:.2f} dB with a rectangular window and {hann:.2f} dB with a Hann window. "
-          "These are whole-record bin amplitudes from a burst capture. A controlled input sweep and a source-off "
-          "record would establish gain variation and the noise floor."),
-        p(artifact["limitations"][0]),
-        fft_method(data, "r26.csv"),
+        p(artifact["limitations"][0], "method"), p(artifact["limitations"][1]),
+        p(artifact["learning"]), fft_method(data, "r26.csv"),
         p(f"Transmitter check · The separate trans23.csv CH2 trace has a dominant bin at {tx['dominant_bin_hz']/1000:.2f} kHz. "
           "The transmitter probe node was unconfirmed.", "sources"),
     )))
@@ -174,23 +173,21 @@ def led_page(entry, artifact, data):
     for point in data["bench_comparison"]:
         bench_rows.append((f'{point["ohms"]} Ω', f'{point["predicted_a"] * 1000:.2f}',
                            f'{point["measured_a"] * 1000:.1f}', f'{point["relative_error"] * 100:+.1f}%'))
-    sample = data["raw_check"]
     term, log_term, series = data["fit_coefficients"]
     return section(entry, artifact["milestone"], "".join((
-        p(artifact["result"], "lead"),
+        p(artifact["problem"]), p(artifact["contribution"]),
+        p("A high-side PMOS swept the LED current. Ground-referenced CH2 read the anode and CH1 read the cathode. "
+          "I subtracted the quiet CH1 baseline, then divided corrected CH1 by the nominal 10 Ω sense resistance "
+          "for current and subtracted corrected CH1 from CH2 for LED voltage. The fit uses 20 ms averages."),
         '<div class="led-figures">', figure(artifact["media"]), led_circuit(), "</div>",
-        p(artifact["problem"] + " " + artifact["contribution"]),
+        p(artifact["result"]),
         table(("5.0 V load", "Fit (mA)", "DMM (mA)", "Error vs. DMM"), bench_rows, "LED model comparison"),
-        p(f"At −0.630 s the raw channels read {sample['ch1_v']:.5f} V and {sample['ch2_v']:.5f} V. "
-          f"With a CH1 baseline of {data['ch1_baseline_v']:.4f} V and a nominal 10 Ω, the sample gives "
-          f"{sample['current_a'] * 1000:.2f} mA and {sample['led_v']:.3f} V across the LED."),
         p(f"Scope fit with I in amperes · VLED = {term:.3f} + {log_term:.4f} ln(I / 0.1 A) + {series:.2f} I. "
           "I used the CH1 mean from −1.137 to −1.000 s and −0.200 to +0.150 s. I averaged the forward ramp "
           "from −0.800 to −0.280 s in 20 ms blocks. The export’s F1 disagrees with raw CH2 minus CH1.",
           "method"),
-        p("The 270 Ω prediction is below the fitted current range. The new fit uses only the scope sweep. "
-          "The original bench-calibration sequence and the measured value of the sense resistor are unknown. "
-          "A separate zero check and a measured sense resistance would improve the next sweep.", "method"),
+        p(artifact["learning"]),
+        p("The fit and baseline exclude the DMM readings. The original bench calibration sequence is unknown.", "method"),
         p("Sources · scope_0.csv, Qucs-S sense circuit, and Lab 4 report, pp. 2–3 and 8.", "sources"),
     )))
 
@@ -199,9 +196,11 @@ def journey(entry, reflection):
     body = [p(text) for text in reflection["paragraphs"]]
     for aim in reflection["aims"]:
         body.extend((f'<h3>{escape(aim["name"])}</h3>', p(aim["paragraph"])))
+    for key in ("revision", "authorReview"):
+        feedback = reflection[key]
+        body.extend((f'<h3>{escape(feedback["heading"])}</h3>', p(feedback["source"], "feedback-source"),
+                     p(feedback["paragraph"])))
     body.extend((
-        f'<h3>{escape(reflection["revision"]["heading"])}</h3>',
-        p(reflection["revision"]["paragraph"]),
         "<h3>Next step</h3>", p(reflection["nextStep"]),
         '<div class="submission-ai"><h3>AI disclosure</h3>',
         p(reflection["ai"]["disclosure"], "required-ai"), "</div>",
@@ -216,19 +215,24 @@ def main():
     data = read_json("review/final-measurements.json")
     metadata = read_json("content/final-submission.json")
     reflection = read_json("content/reflections.json")
-    model, bread, pcb, led = read_json("content/artifacts.json")
+    artifacts = {artifact["id"]: artifact for artifact in read_json("content/artifacts.json")}
+    order = metadata["project"]["artifactOrder"]
     outline = metadata["outline"]
+    entries = {entry["id"]: entry for entry in outline}
+    model, bread, pcb, led = (artifacts[artifact_id] for artifact_id in order)
     pages = (
         cover(profile, metadata, outline),
-        simulation(outline[0], model),
-        breadboard(outline[1], bread, data["breadboard_receiver"]),
-        pcb_story(outline[2], pcb),
-        pcb_test(outline[3], pcb, data["pcb_receiver"], data["transmitters"]),
-        led_page(outline[4], led, data["led"]),
-        journey(outline[5], reflection),
+        simulation(entries[model["id"]], model),
+        breadboard(entries[bread["id"]], bread, data["breadboard_receiver"]),
+        pcb_story(entries[pcb["id"]], pcb),
+        pcb_layout(pcb),
+        pcb_test(pcb, data["pcb_receiver"], data["transmitters"]),
+        led_page(entries[led["id"]], led, data["led"]),
+        journey(entries["design-journey"], reflection),
     )
     template = (ROOT / "templates/submission.html").read_text(encoding="utf-8")
-    html_text = template.replace("{{PAGES}}", "\n".join(pages))
+    html_text = template.replace("{{DOCUMENT_TITLE}}", escape(f'{metadata["title"]} | {profile["name"]}'))
+    html_text = html_text.replace("{{PAGES}}", "\n".join(pages))
     (ROOT / "site").mkdir(exist_ok=True)
     (ROOT / "site/review.html").write_text(html_text, encoding="utf-8")
     manifest = {"contentDate": metadata["dateISO"], "pdf": metadata["pdf"], "destinations": outline,

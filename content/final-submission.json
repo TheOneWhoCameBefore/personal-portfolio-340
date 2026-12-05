@@ -22,33 +22,28 @@
   "outline": [
     {
       "id": "receiver-simulation",
-      "title": "Tuning the receiver in ngspice",
+      "title": "Can the receiver pick out player tones in simulation?",
       "page": 2
     },
     {
       "id": "receiver-breadboard",
-      "title": "Measuring the breadboard receiver",
+      "title": "What did we see when we tested the breadboard receiver?",
       "page": 3
     },
     {
       "id": "receiver-pcb",
-      "title": "Finding the PCB’s ground error",
+      "title": "Why did the first receiver board fail?",
       "page": 4
     },
     {
-      "id": "pcb-test",
-      "title": "Testing the replacement PCB",
-      "page": 5
-    },
-    {
       "id": "led-characterization",
-      "title": "Measuring the transmitter LED",
-      "page": 6
+      "title": "Can a model predict the transmitter LED current?",
+      "page": 7
     },
     {
       "id": "design-journey",
       "title": "Design Journey",
-      "page": 7
+      "page": 8
     }
   ]
 }

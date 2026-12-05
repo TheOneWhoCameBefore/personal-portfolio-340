@@ -1,6 +1,6 @@
 # EC EN 340 final portfolio review
 
-December 4, 2026. Final PDF due December 10 at 10:00 p.m. MST, as confirmed by Joshua. The course upload location is unconfirmed. Joshua reviews the first-person wording and partner attribution before uploading.
+December 4, 2026. Final PDF due December 10 at 10:00 p.m. MST, as confirmed by Joshua. The course upload location is unconfirmed. Joshua’s review of the revised first-person wording and partner attribution is pending.
 
 ## Receiver records
 
@@ -28,11 +28,11 @@ The replacement r26 spectrum gives 447.602, 465.290, and 355.091 mV RMS at the p
 
 | Criterion | State | Evidence |
 |---|---|---|
-| Introduction, four artifacts, and navigation | Ready | Pages 1–6. Six cover links resolve to the printed page numbers in the exported PDF. |
+| Introduction, four artifacts, and navigation | Ready | Pages 1–7. The four artifacts start on pages 2, 3, 4, and 7. The PCB diagnosis, reroute, and retest run across pages 4–6 under one contents entry. |
 | Engineering evidence and revision | Ready | Original board photos and markup, reconstructed plots, selected raw captures, and the measurement feedback reflection. Values and setup unknowns appear alongside each result. |
-| Design Journey, two BYU Aims, and AI disclosure | Ready for author review | Page 7 uses Joshua’s December Character Building wording, an Intellectually Enlarging example from the tested model, and the documented November author checks. |
+| Design Journey, two BYU Aims, and AI disclosure | Ready for author review | Page 8 includes both BYU Aims, instructor feedback, Joshua’s documented November review and December capture identification, and the updated AI disclosure. |
 | Course upload | Unverified | December 10 at 10:00 p.m. MST confirmed. Course location and receipt are still open. |
 
 The numerical details and source file hashes are in [final-measurements.json](final-measurements.json). The exported PDF checks and SHA-256 are in [final-pdf-validation.json](final-pdf-validation.json). November PDFs match the archived November 10 SHA-256.
 
-The final PDF was rendered with Poppler at 125 dpi and all seven pages were visually inspected. The contents, figures, page footers, and final disclosure were legible. PDF validation resolved all six contents links and traced the headline numbers to the generated measurement record. The local site passed static validation and browser checks at 1,440, 390, and 320 px. The home, collection, PCB, and print views also passed direct-file checks.
+The Phase 3 PDF was exported in Chrome, opened directly with pypdf, and rendered with Poppler at 125 dpi. Pages 1–8 were inspected for headings, figure labels, captions, page breaks, contrast, and footers. The PDF validator followed all five cover links to pages 2, 3, 4, 7, and 8 and checked the matching printed numbers, source hashes, measurement claims, and attribution. The local build passed static validation and direct-file browser checks. The seven-page December baseline is in commit `e8ff5ba`. The Checkpoint 2 submission PDF remains the November reference.

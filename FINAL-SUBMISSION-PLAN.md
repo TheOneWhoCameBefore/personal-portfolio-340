@@ -12,7 +12,7 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 |---|---|---|
 | 1. Explain the system | Complete | Updated `content/profile.json`, `content/final-submission.json`, and `content/artifacts.json`. All three parsed in PowerShell and Python. The five reader questions and December PDF regression check passed. Phase 2 revises the artifact accounts. Phases 3 and 4 wire the shared opening and sequence into the PDF and site. |
 | 2. Explain the engineering decisions | Complete | Revised `content/artifacts.json` and `content/reflections.json`. JSON parsing, source hashes, evidence reruns, exact figure matches, and the in-memory print build passed. The handoff records the passage and evidence checks. Phase 3 needs a fresh PDF export and validator update. |
-| 3. Produce the employer PDF | Pending | Requires the four revised artifact records. |
+| 3. Produce the employer PDF | Complete | Updated the print builder, template, CSS, outline, export footer, and validator. Exported `output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf` and updated both validation records. All five contents links, PDF and static validation, and visual checks of all eight pages passed. Joshua’s review of revised personal wording and attribution is pending. |
 | 4. Build the public site | Pending | Requires the reviewed narrative and exported PDF. |
 | 5. Deploy from GitHub to Netlify | Pending | Requires the tested site, Joshua’s repository URL and account access. |
 | 6. Connect the domain and verify delivery | Pending | Requires the working Netlify deployment and DNS access. |
@@ -121,6 +121,34 @@ Keep the problem and individual contribution ahead of the result. Keep the annot
 3. Open the exported final PDF directly. Follow every contents link and render every page. Inspect figures, labels, page breaks, contrast, and footers at ordinary reading size. Read the introduction through the first plot in sequence, then open the LED section by itself.
 
 **Test and finish.** Run the PDF validator, verify every contents page number, and repeat the Phase 1 reader questions using only the exported pages. For every artifact, identify one supported conclusion and who did the work. Record export path, page count, hash, and pages inspected. Obtain Joshua’s review for personal wording when available and record its actual status. This PDF is the course deliverable if hosting takes longer.
+
+### Phase 3 handoff
+
+Exported `output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf` in Chrome. The tagged A4 PDF has 8 pages and 1,569,205 bytes. SHA-256 is `3005a3e20699f3e20df1acd49fa43f8c869467ba2795616019aeed00f12d7248`.
+
+- Rebuilt with `scripts/prepare-final-evidence.py`, `scripts/build.ps1`, and `scripts/export-review.ps1`. Both `scripts/validate.py` and `scripts/validate-submission.py` passed. The evidence rerun left the tracked figures and measurement record byte-for-byte identical. Static validation covered seven HTML views and 123 local references. The direct-file browser test passed with the home, collection, PCB, and print views.
+- Opened the PDF directly with pypdf and followed its five contents annotations to simulation (2), breadboard (3), PCB diagnosis (4), transmitter LED (7), and Design Journey (8). Each resolved to the printed number. Validation also checked all five measurement source hashes, hardware assignments, artifact attribution, and separate feedback records. Initial exports had spillover pages. The inspected export fits the eight-page outline.
+- Rendered pages 1–8 at 125 dpi with Poppler and inspected each page’s figures, axis and connection labels, page breaks, contrast, and footers. Read pages 1–2 through the first plot. Opened page 7 by itself and checked that it explains the transmitter’s role, the sense resistor and scope channels, and the extrapolated 270 Ω prediction alongside the plot and bench comparison.
+- The December baseline is in `e8ff5ba`. `output/pdf/Joshua-Svenson-Checkpoint-2-Submission.pdf` retained SHA-256 `ef8d9cb811d0cb5c25401d32f0f029ea3fb3961fbcbc2d808f01d3cb6acf3dc0`. Joshua’s documented November review and December capture identification appear on page 8. His review of the revised first-person wording and attribution is pending. The course upload location and receipt are pending. Phase 4 can use the verified PDF above.
+
+#### Reader questions checked on the exported cover
+
+| Question | Answer | Sentence on PDF page 1 |
+|---|---|---|
+| What is the system for? | Identify the player who fired a laser tag shot. | “A laser tag receiver needs to tell which player fired when a shot hits its light sensor.” |
+| What reaches the receiver? | The transmitter sends light pulses at the player’s rate. The photodiode converts the pulses to current. | “The transmitter sends pulses of light at a rate that identifies the player.” “A light sensor called a photodiode turns those pulses into a small electrical current.” |
+| What must it reject? | Lighting interference near 20 kHz. | “The receiver has to amplify the player tones and suppress lighting interference near 20 kHz so it can tell the tones apart.” |
+| What did Joshua do? | Modeled the receiver with his partner, tuned the filter, shared hardware testing, and diagnosed and rerouted the board. | “My lab partner and I modeled the receiver together, and I added and tuned the filter that targets the interference.” “We built and tested the receiver on a breadboard and on both fabricated boards.” “I traced the first board’s failure to connections tied to the wrong voltage, corrected the layout, and ordered a replacement.” |
+| Where does the LED fit? | It emits the transmitter pulses. Its current was the subject of the separate LED study. | “On the transmitting side, we measured the LED that sends the light pulses to see how well a diode model could predict its current.” |
+
+#### Evidence and attribution checked on the exported pages
+
+| Pages | Supported conclusion | Work described on the page |
+|---|---|---|
+| 2 | The modeled notch reduced the 20 kHz signal by 77.0 dB between stages, and the modeled player-band variation was 6.67 dB against a 3 dB target. | Joshua and his partner built the model. Joshua chose the filter placement and tuned the component values. |
+| 3 | The breadboard capture peaked at 3.16 V and showed a repeated plateau near 3.14 V. The saved trace leaves the cause open. | The partners assembled the breadboard. Joshua checked and selected components and recorded and checked the scope exports. |
+| 4–6 | The first board tied the reference connections to ground, and the replacement recovered all three player tones in the saved test. The weakest peak stood 207 mV above the largest bin outside the tone bands. | The partners drew the schematic, populated and tested the first board, and assembled and retested the replacement. Joshua laid out the PCB with partner input, traced and corrected the connections, and reordered. |
+| 7 | At 5.0 V with 22 Ω, the scope fit predicted 113.26 mA against 116.0 mA on the bench. The 270 Ω point was below the fit range. | The partners shared the sweep and bench test. Joshua identified two damaged resistors during troubleshooting. |
 
 ## Phase 4 — Build the public website from the same content
 

@@ -23,6 +23,7 @@ h3 { margin: 1.15em 0 .22em; font-size: 1.04em; line-height: 1.25; color: var(--
 .submission-owner { margin: .65em 0 .08em; font-size: 1.23em; font-weight: 600; }
 .submission-education, .cover-date { font-size: .83em; color: var(--secondary); }
 .cover-intro { margin: 1.25em 0 .8em; max-width: 38em; }
+.cover-project { margin-top: .75em; font-size: 1.85rem; }
 .cover-photo { margin: 1.05em 0 1.8em; }
 .cover-photo img { width: 100%; border-radius: 2px; }
 .submission-contents h2 { font-size: 1.35em; margin-bottom: .45em; }
@@ -31,16 +32,12 @@ h3 { margin: 1.15em 0 .22em; font-size: 1.04em; line-height: 1.25; color: var(--
 .contents-row:hover { text-decoration: underline; }
 .contents-page { color: var(--secondary); font-variant-numeric: tabular-nums; }
 .cover-date { margin: 1.4em 0 0; }
-.lead { margin: .65em 0 .95em; font-size: 1.12em; line-height: 1.36; font-weight: 600; }
 figure { margin: .75em 0 1em; }
 figure img { display: block; max-width: 100%; width: 100%; height: auto; }
-figcaption { margin: .42em 0 0; color: var(--secondary); font-size: .82em; line-height: 1.32; }
-.story-intro, .markup, .led-figures { display: grid; gap: 1em; align-items: start; }
-.story-intro { grid-template-columns: 1.46fr 1fr; }
-.story-intro figure { margin: 0; }
-.markup { grid-template-columns: 2.45fr 1fr; }
-.markup figure { margin: .15em 0 .85em; }
-.markup img { height: 12.2em; object-fit: contain; object-position: center; background: #f3f5f3; }
+figcaption { margin: .42em 0 0; color: var(--secondary); font-size: .86em; line-height: 1.34; }
+.board-details, .led-figures { display: grid; gap: 1em; align-items: start; }
+.board-details { grid-template-columns: 2fr 3fr; }
+.board-details figure { margin-top: 0; }
 .led-figures { grid-template-columns: 3fr 1fr; gap: .6em; }
 .led-circuit { padding: .2em .4em; }
 .led-circuit svg { display: block; width: 100%; max-height: 12em; color: var(--accent); font: 12px Arial, sans-serif; }
@@ -52,6 +49,7 @@ thead th { border-top: 1px solid var(--rule); color: var(--accent); }
 tbody th { font-weight: 500; }
 .method, .sources { color: var(--secondary); font-size: .83em; line-height: 1.43; }
 .sources { margin-top: .75em; }
+.feedback-source { margin-bottom: .3em; font-size: .85em; color: var(--secondary); }
 .submission-ai { margin-top: 1.4em; border-top: 1px solid var(--rule); }
 .required-ai { font-size: .9em; }
 
@@ -59,9 +57,8 @@ tbody th { font-weight: 500; }
   .submission-page { padding: 1.55rem 1.15rem; }
   h1 { font-size: 2.85rem; }
   h2 { font-size: 2rem; }
-  .story-intro, .led-figures { grid-template-columns: 1fr; }
+  .board-details, .led-figures { grid-template-columns: 1fr; }
   .led-circuit { max-width: 13rem; }
-  .markup img { height: auto; }
   table { font-size: .81em; }
 }
 
@@ -73,17 +70,22 @@ tbody th { font-weight: 500; }
   .submission-page { break-before: page; margin: 0; padding: 0; }
   .submission-page:first-child { break-before: auto; }
   h1 { font-size: 43pt; }
-  h2 { font-size: 30pt; }
+  h2 { font-size: 28pt; text-wrap: balance; }
   h2, h3 { break-after: avoid; }
-  .lead { font-size: 11.75pt; }
-  .contents-row { padding: .47em 0; }
+  .cover-intro { margin: .85em 0 .55em; }
+  .cover-project { font-size: 20pt; }
+  .contents-row { padding: .34em 0; }
   figure, table, tr { break-inside: avoid; }
-  .submission-page > figure:not(.cover-photo) img { max-height: 86mm; object-fit: contain; }
-  .submission-page > figure.cover-photo img { max-height: 66mm; object-fit: cover; }
-  .cover-photo { margin: 1.25em 0 1.8em; }
-  .markup img { height: 52mm; }
-  .detail-photo img { max-height: 38mm; object-fit: cover; }
+  th, td { padding-block: .27em; }
+  .submission-page > figure img { max-height: 76mm; object-fit: contain; }
+  #receiver-breadboard > figure img { max-height: 69mm; }
+  .submission-page > .schematic img { max-height: none; }
+  .submission-page > .cover-photo img { max-height: 59mm; }
+  .cover-photo { margin: .8em 0 1.05em; }
+  .cover-date { margin-top: .85em; }
+  .board-details { gap: 5mm; margin-top: 5mm; }
   .led-circuit svg { max-height: 51mm; }
+  .led-figures { grid-template-columns: 2.8fr 1fr; }
   .sources, .method { font-size: 9pt; }
   p { orphans: 2; widows: 2; }
 }

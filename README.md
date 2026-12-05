@@ -16,7 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-review.ps1
 & $portfolioPython -B scripts/validate-submission.py
 ~~~
 
-Use `scripts/inspect-browser.ps1` for the responsive browser checks and `scripts/inspect-browser.ps1 -FileAccess` to test local file access. Render and inspect the seven PDF pages after layout or figure changes.
+Use `scripts/inspect-browser.ps1` for the responsive browser checks and `scripts/inspect-browser.ps1 -FileAccess` to test local file access. Render and inspect all eight PDF pages after layout or figure changes. Check the exported page count and contents destinations in the PDF validation report.
 
 Content lives in `content/`. The source-derived figures are generated in `assets/evidence/portfolio/`. The analysis script writes the numerical record and raw-export hashes to `review/final-measurements.json`. The final [evidence and verification notes](review/final-submission-review.md) explain the setup limits and source decisions.
 

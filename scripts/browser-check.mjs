@@ -98,7 +98,7 @@ try{
     const broken = await evaluate("Array.from(document.images).filter(i=>!i.naturalWidth).map(i=>i.src)");
     if (broken.length || errors.length) throw new Error("Print source failed to load: " + JSON.stringify({broken, errors}));
     await client.send('Emulation.setEmulatedMedia',{media:'print'});
-    const result=await client.send('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;padding:0 16mm;font-family:Arial,sans-serif;font-size:8px;color:#52665c;display:flex;justify-content:space-between"><span>Joshua Svenson / EC EN 340</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',generateTaggedPDF:true,generateDocumentOutline:true});
+    const result=await client.send('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;padding:0 16mm;font-family:Arial,sans-serif;font-size:10px;color:#49595a;display:flex;justify-content:space-between"><span>Joshua Svenson / EC EN 340</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',generateTaggedPDF:true,generateDocumentOutline:true});
     const output=path.join(root,'output','pdf',submission.pdf);
     await fs.mkdir(path.dirname(output),{recursive:true});
     const bytes=Buffer.from(result.data,'base64');

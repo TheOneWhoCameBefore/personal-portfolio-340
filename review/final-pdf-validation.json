@@ -1,20 +1,19 @@
 {
   "passed": true,
   "pdf": "output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf",
-  "pages": 7,
-  "sha256": "2c3140a27ec63f040addf7f243fdf95723d10e5d42f974b0a0e5567dffbc5c09",
-  "bytes": 1556132,
+  "pages": 8,
+  "sha256": "3005a3e20699f3e20df1acd49fa43f8c869467ba2795616019aeed00f12d7248",
+  "bytes": 1569205,
   "contentsDestinations": {
     "receiver-simulation": 2,
     "receiver-breadboard": 3,
     "receiver-pcb": 4,
-    "pcb-test": 5,
-    "led-characterization": 6,
-    "design-journey": 7
+    "led-characterization": 7,
+    "design-journey": 8
   },
   "externalLinks": [
     [
-      7,
+      8,
       "https://policy.byu.edu/view/aims-of-a-byu-education"
     ]
   ],
