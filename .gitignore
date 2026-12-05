@@ -24,3 +24,4 @@ __pycache__/
 # Selected analysis inputs are tracked individually. Keep the bulk course archive local.
 /Resources/
 /assets/evidence/final/
+!/review/final-content-manifest.json

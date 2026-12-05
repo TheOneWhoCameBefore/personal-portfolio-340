@@ -1,0 +1,41 @@
+{
+  "contentDate": "2026-12-04",
+  "pdf": "Joshua-Svenson-ECEN340-Final-Portfolio.pdf",
+  "destinations": [
+    {
+      "id": "receiver-simulation",
+      "title": "Tuning the receiver in ngspice",
+      "page": 2
+    },
+    {
+      "id": "receiver-breadboard",
+      "title": "Measuring the breadboard receiver",
+      "page": 3
+    },
+    {
+      "id": "receiver-pcb",
+      "title": "Finding the PCB’s ground error",
+      "page": 4
+    },
+    {
+      "id": "pcb-test",
+      "title": "Testing the replacement PCB",
+      "page": 5
+    },
+    {
+      "id": "led-characterization",
+      "title": "Measuring the transmitter LED",
+      "page": 6
+    },
+    {
+      "id": "design-journey",
+      "title": "Design Journey",
+      "page": 7
+    }
+  ],
+  "aims": [
+    "Intellectually Enlarging",
+    "Character Building"
+  ],
+  "plannedPages": 7
+}
