@@ -1,4 +1,4 @@
-# Final submission plan — Joshua Svenson’s engineering portfolio
+﻿# Final submission plan — Joshua Svenson’s engineering portfolio
 
 **Destination:** An employer can visit joshsvenson.com, understand the engineering problem, inspect Joshua’s contribution, and download a PDF that tells the same story on its own. The course collection remains easy for an instructor to find. The recorded course deadline is December 10, 2026 at 10:00 p.m. MST. Confirm the submission channel separately. The PDF can be delivered even if domain setup is pending.
 
@@ -14,8 +14,8 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 | 2. Explain the engineering decisions | Complete | Revised `content/artifacts.json` and `content/reflections.json`. JSON parsing, source hashes, evidence reruns, exact figure matches, and the in-memory print build passed. The handoff records the passage and evidence checks. Phase 3 needs a fresh PDF export and validator update. |
 | 3. Produce the employer PDF | Complete | Updated the print builder, template, CSS, outline, export footer, and validator. Exported `output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf` and updated both validation records. All five contents links, PDF and static validation, and visual checks of all eight pages passed. Joshua’s review of revised personal wording and attribution is pending. |
 | 4. Build the public site | Complete | Portable Linux build, public-file inventory, HTTP delivery and responsive browser checks passed. Full-size figure links support mobile inspection. Personal wording and attribution review remains pending. |
-| 5. Deploy from GitHub to Netlify | Pending | Requires the tested site, Joshua’s repository URL and account access. |
-| 6. Connect the domain and verify delivery | Pending | Requires the working Netlify deployment and DNS access. |
+| 5. Deploy from GitHub to Netlify | Complete | Joshua completed manually |
+| 6. Connect the domain and verify delivery | Complete | Joshua comp |
 
 ## Phase 1 — Give the reader a system to picture
 

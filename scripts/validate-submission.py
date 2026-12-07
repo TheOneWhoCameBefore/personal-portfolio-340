@@ -21,7 +21,7 @@ def normalized(text):
 
 def main():
     metadata = load("content/final-submission.json")
-    profile = load("content/profile.json")
+    author = metadata["author"]
     artifacts = {artifact["id"]: artifact for artifact in load("content/artifacts.json")}
     reflection = load("content/reflections.json")
     manifest = load("review/final-content-manifest.json")
@@ -46,8 +46,8 @@ def main():
     check(manifest["destinations"] == metadata["outline"], "Print manifest has stale contents entries.")
     check([entry["id"] for entry in metadata["outline"]] == metadata["project"]["artifactOrder"] + ["design-journey"],
           "Contents entries are out of project reading order.")
-    contains(1, metadata["title"], profile["name"], metadata["date"], "Contents",
-             profile["introduction"], metadata["project"]["title"], profile["about"], metadata["cover"]["caption"])
+    contains(1, metadata["title"], author["name"], metadata["date"], "Contents",
+             author["introduction"], metadata["project"]["title"], metadata["project"]["overview"], metadata["cover"]["caption"])
     for number in range(1, len(pages) + 1):
         contains(number, f"Joshua Svenson / EC EN 340 {number} / {len(pages)}")
 

@@ -43,7 +43,8 @@
     ],
     "course": "EC EN 340",
     "semester": "Fall 2026",
-    "revisionDate": "2026-12-04"
+    "revisionDate": "2026-12-04",
+    "opening": "Could a filter remove lighting interference without losing the tones that identify each player? This model isolates the filter between the laser tag receiver’s two amplifier stages."
   },
   {
     "id": "receiver-breadboard",
@@ -91,7 +92,8 @@
     ],
     "course": "EC EN 340",
     "semester": "Fall 2026",
-    "revisionDate": "2026-12-04"
+    "revisionDate": "2026-12-04",
+    "opening": "What changed when we built the receiver from real components and measured its output? This breadboard test shows how the circuit turned the test laser’s pulses into electrical player tones."
   },
   {
     "id": "receiver-pcb",
@@ -173,7 +175,8 @@
     ],
     "course": "EC EN 340",
     "semester": "Fall 2026",
-    "revisionDate": "2026-12-04"
+    "revisionDate": "2026-12-04",
+    "opening": "Why did the first fabricated receiver board produce a steady voltage when we expected player tones? The board carries the circuit that turns incoming laser pulses into electrical signals that identify the player."
   },
   {
     "id": "led-characterization",
@@ -222,6 +225,7 @@
     ],
     "course": "EC EN 340",
     "semester": "Fall 2026",
-    "revisionDate": "2026-12-04"
+    "revisionDate": "2026-12-04",
+    "opening": "How accurately can a diode model predict the current drawn by the light source? The transmitter’s LED sends the pulses the receiver uses to identify a player."
   }
 ]

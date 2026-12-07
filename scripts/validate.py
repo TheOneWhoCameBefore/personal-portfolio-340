@@ -32,7 +32,19 @@ class Document(HTMLParser):
 def main():
     errors, warnings = [], []
     pages = sorted(SITE.rglob("*.html"))
-    if len(pages) != 7: errors.append(f"Expected 7 HTML pages, found {len(pages)}.")
+    manifest = json.loads((ROOT / "review/build-manifest.json").read_text(encoding="utf-8"))
+    exported_pages = {path.relative_to(SITE).as_posix() for path in pages}
+    expected_pages = set(manifest["pages"])
+    if exported_pages != expected_pages:
+        errors.append(f"HTML inventory differs from the manifest: {sorted(exported_pages ^ expected_pages)}")
+    reviewed = json.loads((ROOT / "review/final-pdf-validation.json").read_text(encoding="utf-8"))
+    allowed_external = {
+        "https://policy.byu.edu/view/aims-of-a-byu-education",
+        "https://aims.byu.edu/",
+        *manifest["contactLinks"],
+    }
+    if not reviewed["passed"]:
+        errors.append("The reviewed course PDF validation record must pass.")
     documents = {}
     for path in pages:
         doc = Document()
@@ -52,7 +64,7 @@ def main():
         for ref in doc.refs:
             references += 1
             parts = urlsplit(ref)
-            if ref in {"https://policy.byu.edu/view/aims-of-a-byu-education","https://aims.byu.edu/"}: continue
+            if ref in allowed_external: continue
             if parts.scheme or parts.netloc:
                 errors.append(f"{path.name}: unexpected external runtime/link dependency {ref}")
                 continue
@@ -60,6 +72,8 @@ def main():
             if not target.is_relative_to(SITE.resolve()):
                 errors.append(f"{path.name}: reference escapes exported site: {ref}")
                 continue
+            if target.is_dir() and parts.path.endswith("/"):
+                target = (target / "index.html").resolve()
             if not target.is_file():
                 errors.append(f"{path.relative_to(SITE)}: missing local target {ref}")
                 continue
@@ -67,9 +81,10 @@ def main():
                 target_doc = documents.get(target)
                 if target_doc is None or unquote(parts.fragment) not in target_doc.ids:
                     errors.append(f"{path.name}: missing anchor {ref}")
-    manifest = json.loads((ROOT/"review/build-manifest.json").read_text(encoding="utf-8"))
     allowed = set(manifest["publicFiles"]) | set(manifest["pages"])
     exported = {p.relative_to(SITE).as_posix() for p in SITE.rglob("*") if p.is_file()}
+    for missing in sorted(allowed - exported):
+        errors.append(f"Missing exported file from build allowlist: {missing}")
     for unexpected in sorted(exported - allowed):
         errors.append(f"Unexpected exported file outside build allowlist: {unexpected}")
     for relative in manifest["publicFiles"]:
@@ -79,14 +94,18 @@ def main():
             except Exception as exc: errors.append(f"Invalid SVG {relative}: {exc}")
         if path.exists() and path.read_bytes() != (ROOT/relative).read_bytes():
             errors.append(f"Asset copy changed unexpectedly: {relative}")
+    downloadable_pdf = SITE / reviewed["pdf"]
+    if not downloadable_pdf.is_file() or hashlib.sha256(downloadable_pdf.read_bytes()).hexdigest() != reviewed["sha256"]:
+        errors.append("The downloadable PDF differs from the reviewed PDF.")
     artifacts = json.loads((ROOT/"content/artifacts.json").read_text(encoding="utf-8"))
     if len({a["id"] for a in artifacts}) != 4: errors.append("Four unique artifact IDs required.")
     for a in artifacts:
         if a["course"] != "EC EN 340": errors.append(f"Course mismatch {a['id']}")
         for field in ("problem", "contribution", "result", "demonstrates"):
             if not a[field].strip(): errors.append(f"{a['id']}: missing {field}.")
-    course = (SITE/"ecen340/index.html").read_text(encoding="utf-8")
-    for required in ("Design Journey", "BYU Aims", "Intellectually Enlarging", "Character Building", "Revision", "AI: Codex"):
+    course_path = SITE / "ecen340/index.html"
+    course = course_path.read_text(encoding="utf-8") if course_path.is_file() else ""
+    for required in ("Design Journey", "BYU Aims", "Intellectually Enlarging", "Character Building", "Revision", "AI: Codex", 'id="ai-disclosure"'):
         if required not in course: errors.append(f"Course page missing required honest status {required!r}")
     report = {
         "contentDate": manifest["contentDate"],

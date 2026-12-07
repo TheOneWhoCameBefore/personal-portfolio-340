@@ -12,7 +12,9 @@
       "receiver-breadboard",
       "receiver-pcb",
       "led-characterization"
-    ]
+    ],
+    "overview": "A laser tag receiver needs to tell which player fired when a shot hits its light sensor. The transmitter sends pulses of light at a rate that identifies the player. A light sensor called a photodiode turns those pulses into a small electrical current. The receiver has to amplify the player tones and suppress lighting interference near 20 kHz so it can tell the tones apart. My lab partner and I modeled the receiver together, and I added and tuned the filter that targets the interference. We built and tested the receiver on a breadboard and on both fabricated boards. I traced the first board’s failure to connections tied to the wrong voltage, corrected the layout, and ordered a replacement. On the transmitting side, we measured the LED that sends the light pulses to see how well a diode model could predict its current.",
+    "webOverview": "In this laser tag system, the rate of light pulses hitting the receiver’s sensor identifies the player who fired. The first board showed a steady voltage because several connections were tied to the wrong voltage reference. I traced the fault from the schematic to the board layout, corrected the connections, and ordered a replacement. My lab partner and I assembled and tested the replacement, and its output showed all three player tones."
   },
   "cover": {
     "src": "assets/evidence/portfolio/receiver-boards.jpg",
@@ -45,5 +47,12 @@
       "title": "Design Journey",
       "page": 8
     }
-  ]
+  ],
+  "author": {
+    "name": "Joshua Svenson",
+    "program": "Computer Engineering",
+    "school": "Brigham Young University",
+    "graduation": "Expected 2028",
+    "introduction": "I’m a computer engineering student at Brigham Young University and expect to graduate in 2028. I’m interested in systems engineering, especially how a decision in one part of a system shows up somewhere else."
+  }
 }

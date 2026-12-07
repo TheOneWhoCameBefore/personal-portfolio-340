@@ -65,7 +65,8 @@ def fft_method(data, source):
     )
 
 
-def cover(profile, metadata, outline):
+def cover(metadata, outline):
+    author = metadata["author"]
     contents = "".join(
         f'<a class="contents-row" href="#{escape(row["id"])}"><span>{escape(row["title"])}</span>'
         f'<span class="contents-page">{row["page"]}</span></a>' for row in outline
@@ -74,11 +75,11 @@ def cover(profile, metadata, outline):
         '<section class="submission-page submission-cover" id="cover">'
         + p(f'EC EN 340  /  {metadata["term"]}', "submission-kicker")
         + f'<h1>{escape(metadata["title"])}</h1>'
-        + p(profile["name"], "submission-owner")
-        + p(f'{profile["program"]} · {profile["school"]} · {profile["graduation"]}', "submission-education")
-        + p(profile["introduction"], "cover-intro")
+        + p(author["name"], "submission-owner")
+        + p(f'{author["program"]} · {author["school"]} · {author["graduation"]}', "submission-education")
+        + p(author["introduction"], "cover-intro")
         + f'<h2 class="cover-project">{escape(metadata["project"]["title"])}</h2>'
-        + p(profile["about"])
+        + p(metadata["project"]["overview"])
         + figure(metadata["cover"], "cover-photo")
         + '<nav class="submission-contents" aria-label="Table of contents"><h2>Contents</h2>'
         + contents
@@ -211,7 +212,6 @@ def journey(entry, reflection):
 
 
 def main():
-    profile = read_json("content/profile.json")
     data = read_json("review/final-measurements.json")
     metadata = read_json("content/final-submission.json")
     reflection = read_json("content/reflections.json")
@@ -221,7 +221,7 @@ def main():
     entries = {entry["id"]: entry for entry in outline}
     model, bread, pcb, led = (artifacts[artifact_id] for artifact_id in order)
     pages = (
-        cover(profile, metadata, outline),
+        cover(metadata, outline),
         simulation(entries[model["id"]], model),
         breadboard(entries[bread["id"]], bread, data["breadboard_receiver"]),
         pcb_story(entries[pcb["id"]], pcb),
@@ -231,7 +231,7 @@ def main():
         journey(entries["design-journey"], reflection),
     )
     template = (ROOT / "templates/submission.html").read_text(encoding="utf-8")
-    html_text = template.replace("{{DOCUMENT_TITLE}}", escape(f'{metadata["title"]} | {profile["name"]}'))
+    html_text = template.replace("{{DOCUMENT_TITLE}}", escape(f'{metadata["title"]} | {metadata["author"]["name"]}'))
     html_text = html_text.replace("{{PAGES}}", "\n".join(pages))
     (ROOT / "site").mkdir(exist_ok=True)
     (ROOT / "site/review.html").write_text(html_text, encoding="utf-8")

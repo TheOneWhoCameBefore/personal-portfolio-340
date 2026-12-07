@@ -1,16 +1,41 @@
 {
-  "name": "Joshua Svenson",
+  "name": "Josh Svenson",
   "program": "Computer Engineering",
   "school": "Brigham Young University",
   "graduation": "Expected 2028",
-  "interest": "Systems engineering",
-  "introduction": "I’m a computer engineering student at Brigham Young University and expect to graduate in 2028. I’m interested in systems engineering, especially how a decision in one part of a system shows up somewhere else.",
-  "about": "A laser tag receiver needs to tell which player fired when a shot hits its light sensor. The transmitter sends pulses of light at a rate that identifies the player. A light sensor called a photodiode turns those pulses into a small electrical current. The receiver has to amplify the player tones and suppress lighting interference near 20 kHz so it can tell the tones apart. My lab partner and I modeled the receiver together, and I added and tuned the filter that targets the interference. We built and tested the receiver on a breadboard and on both fabricated boards. I traced the first board’s failure to connections tied to the wrong voltage, corrected the layout, and ordered a replacement. On the transmitting side, we measured the LED that sends the light pulses to see how well a diode model could predict its current.",
+  "introduction": "I’m a Computer Engineering student at Brigham Young University and a full-stack software developer building across the entire stack—from custom PCBs and FPGA hardware engines to production web applications and self-hosted Linux infrastructure.",
+  "about": {
+    "introduction": "I’m Josh Svenson, an undergraduate Computer Engineering student at Brigham Young University (BYU) focused on systems engineering and hardware-software integration. Whether I’m laying out a schematic in KiCad, writing SystemVerilog for an FPGA, or deploying containerized web services, I enjoy understanding how every layer of a system fits together—and building tools that actually get used.",
+    "sections": [
+      {
+        "title": "Hardware & Embedded Systems",
+        "paragraphs": [
+          "On the hardware side, my work centers on bridging physical electronics with low-level code. I designed and built a custom handheld retro gaming console powered by a Raspberry Pi Zero 2 W, complete with a custom KiCad PCB, LiPo power management, INA219 battery monitoring, Class-D audio amplification, and a 3D-printed enclosure. My coursework and lab projects span designing and fabricating active analog filter PCBs, programming real-time synchronous state machines in C on ESP32 microcontrollers, and implementing a 2.5D hardware raycaster with distance-based fog attenuation and VGA output in SystemVerilog on a Basys 3 FPGA."
+        ],
+        "projectSlugs": [
+          "laser-tag"
+        ]
+      },
+      {
+        "title": "Full-Stack Software & Self-Hosted Infrastructure",
+        "paragraphs": [
+          "As a student software developer for the BYU Library, I build and maintain production web applications using Angular, Django, TypeScript, and Java/Spring Boot. My work includes leading multi-app migrations from Angular 18 to v20 and extracting standalone, reusable libraries like floormaps-embed for campus-wide search tools. Outside of work, I run a self-hosted Dell PowerEdge R430 homelab server (henry) managing Docker stacks, Tailscale mesh networking, local LLMs, and automated Python archival pipelines (vault/YYYY/MM), alongside building mobile-first web apps like ti4bot (React, FastAPI, SQLite) to track live telemetry and game states during 6-player Twilight Imperium sessions."
+        ],
+        "experienceId": "byu-library"
+      },
+      {
+        "title": "Leadership & Life Outside the Lab",
+        "paragraphs": [
+          "Before and between semesters, I spent multiple summers serving as a counselor and Assistant Coordinator for FSY Canada across university campuses nationwide—an experience that shaped how I lead teams, manage logistics under pressure, and build lightweight tools (like a static schedule web app) to solve real operational bottlenecks. When I’m away from the bench or terminal, you’ll usually find me 3D printing custom parts in PLA and PETG, filming with my DJI Mini 3 Pro, out on a run, or hosting a weekend board game marathon."
+        ],
+        "experienceId": "fsy-canada"
+      }
+    ]
+  },
+  "shortBio": "Josh Svenson is a Computer Engineering student at Brigham Young University and a student software developer at the BYU Library. He specializes in hardware-software integration, embedded C/SystemVerilog, custom PCB design, and full-stack web development (Angular, Python/Django, FastAPI, Docker), with a focus on building reliable, end-to-end systems from bare metal to the browser.",
   "contact": {
     "email": null,
     "github": null,
     "linkedin": null
-  },
-  "draftDate": "2026-11-09",
-  "revisionDate": "2026-12-04"
+  }
 }

@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "laser-tag",
+    "title": "Laser tag receiver and transmitter",
+    "summary": "Two circuits send and detect light pulses so a laser tag receiver can identify the player who fired.",
+    "topics": [
+      "Hardware"
+    ],
+    "context": "EC EN 340 coursework · Fall 2026",
+    "role": "I tuned the receiver’s interference filter, diagnosed the first board’s wiring fault, and corrected the layout for the replacement my lab partner and I tested.",
+    "destination": "ecen340/",
+    "featuredOrder": 1,
+    "media": {
+      "src": "assets/evidence/portfolio/receiver-boards.jpg",
+      "alt": "Two assembled laser tag receiver boards, with the replacement on the left and the first version on the right.",
+      "caption": "The replacement board on the left recovered the player tones during retesting."
+    }
+  }
+]

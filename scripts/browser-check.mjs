@@ -9,6 +9,8 @@ const site = path.join(root,'site');
 const submission = JSON.parse(await fs.readFile(path.join(root,'content','final-submission.json'),'utf8'));
 const pdfOnly = process.argv.includes('--pdf');
 const fileOnly = process.argv.includes('--file-only');
+const pages = pdfOnly && !fileOnly ? [] :
+  JSON.parse(await fs.readFile(path.join(root,'review','build-manifest.json'),'utf8')).pages;
 const shots = path.join(root,'tmp','final-browser-screenshots');
 await fs.mkdir(shots,{recursive:true});
 const browserCandidates = ['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'];
@@ -83,12 +85,12 @@ try{
   if(fileOnly){
     await client.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
     const results=[];
-    for(const route of ['index.html','ecen340/index.html','artifacts/receiver-pcb/index.html','review.html']){
+    for(const route of pages){
       await navigate(pathToFileURL(path.join(site,route)).href);
       const state=JSON.parse(await evaluate("JSON.stringify({title:document.title,protocol:location.protocol,brokenImages:Array.from(document.images).filter(i=>!i.complete||!i.naturalWidth).map(i=>i.getAttribute('src')),background:getComputedStyle(document.body).backgroundColor})"));
       results.push({page:route,...state});
     }
-    const report={contentDate:submission.dateISO,passed:!errors.length&&results.every(x=>x.protocol==='file:'&&!x.brokenImages.length&&(x.page==='review.html'?x.background==='rgb(237, 240, 237)':x.background==='rgb(247, 246, 240)')),errors,results,scope:'Direct local-file opening of home, collection, PCB, and print views; CSS and images. Remote course upload/reviewer access remains untested.'};
+    const report={contentDate:submission.dateISO,passed:!errors.length&&results.every(x=>x.protocol==='file:'&&!x.brokenImages.length&&(x.page==='review.html'?x.background==='rgb(237, 240, 237)':x.background==='rgb(247, 246, 240)')),errors,results,scope:'Direct local-file opening of the exported pages; CSS and images. Remote course upload/reviewer access remains untested.'};
     await fs.writeFile(path.join(root,'review','final-file-access-validation.json'),JSON.stringify(report,null,2));
     console.log(JSON.stringify(report,null,2));
     if(!report.passed)process.exitCode=1;
@@ -108,8 +110,15 @@ try{
     console.log(JSON.stringify(report,null,2));
     if(errors.length)process.exitCode=1;
   }else{
-    const routes=[['home','index.html'],['collection','ecen340/index.html'],['simulation','artifacts/receiver-simulation/index.html'],['breadboard','artifacts/receiver-breadboard/index.html'],['pcb','artifacts/receiver-pcb/index.html'],['led','artifacts/led-characterization/index.html'],['review','review.html']];
+    const routes = pages.map(route => [route === 'index.html' ? 'home' :
+      route.split('/').filter(part => part !== 'index.html').join('-').replace(/\.html$/,''), route]);
+    const keyPress = async (key, code, virtualKeyCode) => {
+      const params = {key, code, windowsVirtualKeyCode:virtualKeyCode};
+      await client.send('Input.dispatchKeyEvent',{type:'keyDown',...params});
+      await client.send('Input.dispatchKeyEvent',{type:'keyUp',...params});
+    };
     const results=[];
+    const skipChecks=[];
     for(const viewport of [{name:'desktop',width:1440,height:1000,mobile:false},{name:'mobile',width:390,height:844,mobile:true},{name:'narrow',width:320,height:720,mobile:true}]){
       await client.send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
       for(const[name,route]of routes){
@@ -133,27 +142,33 @@ return bad;
           const shot=await client.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
           await fs.writeFile(path.join(shots,name+'-'+viewport.name+'.png'),Buffer.from(shot.data,'base64'));
         }
-        if(viewport.name==='desktop'&&parsed.details){
+        if (route !== 'review.html') {
+          await keyPress('Tab','Tab',9);
+          const visible = await evaluate(`(() => {
+            const active = document.activeElement;
+            return active.matches('.skip-link') && active.getBoundingClientRect().top >= 0 &&
+              getComputedStyle(active).outlineStyle !== 'none';
+          })()`);
+          await keyPress('Enter','Enter',13);
+          const reachedMain = await evaluate("document.activeElement.id === 'main' && location.hash === '#main'");
+          skipChecks.push({page:route,viewport:viewport.name,visible,reachedMain});
+          if (!visible || !reachedMain) failures.push('Skip link failed to show focus or move it to main.');
+        }
+        if (viewport.name === 'desktop' && parsed.details) {
           await evaluate("document.querySelector('summary').focus();true");
-          await client.send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
-          await client.send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
-          const opened=await evaluate("document.querySelector('details').open");
-          if(!opened)results.at(-1).failures.push('Details failed to open with the keyboard.');
+          await keyPress(' ','Space',32);
+          if (!await evaluate("document.querySelector('details').open")) {
+            failures.push('Details failed to open with the keyboard.');
+          }
         }
       }
     }
-    await client.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
-    await navigate('index.html');
-    await client.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
-    await client.send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
-    const focus=JSON.parse(await evaluate("JSON.stringify({text:document.activeElement.textContent.trim(),className:document.activeElement.className,top:document.activeElement.getBoundingClientRect().top,outline:getComputedStyle(document.activeElement).outlineStyle})"));
-    if(focus.className!=='skip-link'||focus.top<0||focus.outline==='none')errors.push({type:'keyboard',message:'Skip link focus failed',details:focus});
     await client.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const reducedMotion=await evaluate("getComputedStyle(document.documentElement).scrollBehavior==='auto'");
     if(!reducedMotion)errors.push({type:'motion',message:'Reduced motion not honored.'});
-    const report={contentDate:submission.dateISO,passed:!errors.length&&!results.some(x=>x.failures.length),renderer:path.basename(executable),pagesChecked:routes.length,viewportChecks:results.length,keyboardSkipLink:focus,keyboardDetails:'Space key tested on all four artifact pages',reducedMotion,errors,results,limitations:'DOM contrast and keyboard checks are targeted checks, not a complete WCAG or screen-reader audit. Remote reviewer/LMS access is not tested.'};
+    const report={contentDate:submission.dateISO,passed:!errors.length&&!results.some(x=>x.failures.length),renderer:path.basename(executable),pagesChecked:routes.length,viewportChecks:results.length,keyboardSkipLinks:skipChecks,keyboardDetails:'Space key tested on all four artifact pages',reducedMotion,errors,results,limitations:'DOM contrast and keyboard checks are targeted checks, not a complete WCAG or screen-reader audit. Remote reviewer/LMS access is not tested.'};
     await fs.writeFile(path.join(root,'review','final-browser-validation.json'),JSON.stringify(report,null,2));
-    console.log(JSON.stringify({passed:report.passed,pagesChecked:report.pagesChecked,viewportChecks:report.viewportChecks,keyboardSkipLink:focus,reducedMotion,errors,failures:results.filter(x=>x.failures.length)},null,2));
+    console.log(JSON.stringify({passed:report.passed,pagesChecked:report.pagesChecked,viewportChecks:report.viewportChecks,keyboardSkipChecks:skipChecks.length,reducedMotion,errors,failures:results.filter(x=>x.failures.length)},null,2));
     if(!report.passed)process.exitCode=1;
   }
 }finally{

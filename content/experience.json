@@ -1,0 +1,22 @@
+[
+  {
+    "id": "byu-library",
+    "organization": "BYU Library",
+    "role": "Student software developer",
+    "summary": "I build and maintain production web applications for the BYU Library, including search tools used by the campus community.",
+    "highlights": [
+      "I led migrations from Angular 18 to 20 across multiple applications and extracted standalone libraries such as floormaps-embed so campus-wide search tools could reuse the code."
+    ],
+    "projectSlugs": []
+  },
+  {
+    "id": "fsy-canada",
+    "organization": "FSY Canada",
+    "role": "Counselor and Assistant Coordinator",
+    "summary": "Across multiple summers at university campuses throughout Canada, I supported youth participants as a counselor and led staff teams and coordinated campus logistics as an Assistant Coordinator.",
+    "highlights": [
+      "Staff needed an easy way to check schedules during events, so I built a static web app to give them a place to look up the schedule."
+    ],
+    "projectSlugs": []
+  }
+]
