@@ -1,23 +1,33 @@
-# Joshua Svenson’s engineering portfolio
+# Joshua Svenson's engineering portfolio
 
-The final EC EN 340 portfolio is [Joshua-Svenson-ECEN340-Final-Portfolio.pdf](output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf). The [local collection](site/ecen340/index.html) and [print view](site/review.html) use the same artifact records.
+The final course deliverable is [Joshua-Svenson-ECEN340-Final-Portfolio.pdf](output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf). The website tells the same project story and includes the PDF and selected source evidence. The course deadline is December 10, 2026 at 10:00 p.m. MST; the upload location still needs confirmation. Joshua's review of the revised personal wording and attribution is pending.
 
-The course deadline is December 10, 2026 at 10:00 p.m. MST. The course upload location still needs confirmation. The PDF is prepared for Joshua’s review and upload.
+## Clean publishing build
 
-## Rebuild
+A clean Linux checkout needs Python 3.9 or newer and Git. No packages, SPICE installation, or browser are needed for the build. From the repository root:
 
-Run these from the portfolio folder. Set `$portfolioPython` to the bundled Codex Python executable with NumPy, Pillow, ReportLab, and pypdf. The evidence script defaults to KiCad 9’s ngspice DLL and `../MCP6001.lib`. To use another location, set `PORTFOLIO_KICAD` or `PORTFOLIO_MCP6001_MODEL` before running it.
+```sh
+git clone <repository-url> portfolio
+cd portfolio
+python3 -B scripts/build-site.py
+python3 -B scripts/validate.py
+python3 -B scripts/validate-http.py
+python3 -m http.server 8000 --directory site
+```
 
-~~~powershell
+Open http://localhost:8000/. Netlify uses the same build and validation commands and publishes `site/`. The builder empties that generated directory, creates the seven HTML views from committed content and measurements, and copies only the images, plots, evidence downloads, styles, and finished PDF named in its generated allowlist. The static validator checks all references and anchors and compares the exported files to that list. The course archives and internal reports are not publishing inputs.
+
+For browser checks, install Node 22 or later and Chrome or Edge, then run `node scripts/browser-check.mjs`. It starts a local HTTP server and exercises the pages at 1440, 390, and 320 px, checking overflow, images, contrast and keyboard interaction. The browser script currently locates Windows Chrome or Edge; configure an executable path on other platforms. Review screenshots in `tmp/final-browser-screenshots/` and manually inspect figure labels, captions, and the PDF.
+
+## Local authoring and PDF export
+
+The checked figures and measurements are committed. To regenerate them locally, use Python with NumPy and the evidence script's ngspice and MCP6001 model dependencies. On the original Windows setup, set `$portfolioPython` to the Python executable with NumPy, Pillow, ReportLab and pypdf, then run:
+
+```powershell
 & $portfolioPython -B scripts/prepare-final-evidence.py
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+python -B scripts/build-site.py
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-review.ps1
-& $portfolioPython -B scripts/validate.py
 & $portfolioPython -B scripts/validate-submission.py
-~~~
+```
 
-Use `scripts/inspect-browser.ps1` for the responsive browser checks and `scripts/inspect-browser.ps1 -FileAccess` to test local file access. Render and inspect all eight PDF pages after layout or figure changes. Check the exported page count and contents destinations in the PDF validation report.
-
-Content lives in `content/`. The source-derived figures are generated in `assets/evidence/portfolio/`. The analysis script writes the numerical record and raw-export hashes to `review/final-measurements.json`. The final [evidence and verification notes](review/final-submission-review.md) explain the setup limits and source decisions.
-
-The November 10 PDF and archived revision records remain available under `output/pdf/` and `review/checkpoints/`.
+The evidence script defaults to KiCad 9's ngspice DLL and `../MCP6001.lib`; set `PORTFOLIO_KICAD` or `PORTFOLIO_MCP6001_MODEL` for other locations. Browser PDF export is a local authoring step, not part of publishing. Inspect all exported pages after layout or figure changes. The analysis record and source decisions are documented in [final evidence and verification notes](review/final-submission-review.md).

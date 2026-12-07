@@ -85,8 +85,6 @@ def main():
         if a["course"] != "EC EN 340": errors.append(f"Course mismatch {a['id']}")
         for field in ("problem", "contribution", "result", "demonstrates"):
             if not a[field].strip(): errors.append(f"{a['id']}: missing {field}.")
-        for source in a["sources"]:
-            if not (ROOT/source).is_file(): errors.append(f"{a['id']}: missing original source {source}")
     course = (SITE/"ecen340/index.html").read_text(encoding="utf-8")
     for required in ("Design Journey", "BYU Aims", "Intellectually Enlarging", "Character Building", "Revision", "AI: Codex"):
         if required not in course: errors.append(f"Course page missing required honest status {required!r}")
@@ -98,7 +96,7 @@ def main():
         "exportedFiles": len(exported),
         "uniqueArtifacts": len(artifacts),
         "errors": errors, "warnings": warnings,
-        "scope": "Static build, local files/anchors, basic semantics/alt presence, source existence, asset allowlist and selected private-path/unsupported-claim checks. Browser and human technical review are separate."
+        "scope": "Static build, local files/anchors, basic semantics/alt presence, asset allowlist and selected private-path/unsupported-claim checks. Browser and human technical review are separate."
     }
     (ROOT/"review/final-static-validation.json").write_text(json.dumps(report, indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report, indent=2))

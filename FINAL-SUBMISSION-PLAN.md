@@ -1,4 +1,4 @@
-﻿# Final submission plan — Joshua Svenson’s engineering portfolio
+# Final submission plan — Joshua Svenson’s engineering portfolio
 
 **Destination:** An employer can visit joshsvenson.com, understand the engineering problem, inspect Joshua’s contribution, and download a PDF that tells the same story on its own. The course collection remains easy for an instructor to find. The recorded course deadline is December 10, 2026 at 10:00 p.m. MST. Confirm the submission channel separately. The PDF can be delivered even if domain setup is pending.
 
@@ -13,7 +13,7 @@ Ask “Please complete Phase N of FINAL-SUBMISSION-PLAN.md and test it.” Work 
 | 1. Explain the system | Complete | Updated `content/profile.json`, `content/final-submission.json`, and `content/artifacts.json`. All three parsed in PowerShell and Python. The five reader questions and December PDF regression check passed. Phase 2 revises the artifact accounts. Phases 3 and 4 wire the shared opening and sequence into the PDF and site. |
 | 2. Explain the engineering decisions | Complete | Revised `content/artifacts.json` and `content/reflections.json`. JSON parsing, source hashes, evidence reruns, exact figure matches, and the in-memory print build passed. The handoff records the passage and evidence checks. Phase 3 needs a fresh PDF export and validator update. |
 | 3. Produce the employer PDF | Complete | Updated the print builder, template, CSS, outline, export footer, and validator. Exported `output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf` and updated both validation records. All five contents links, PDF and static validation, and visual checks of all eight pages passed. Joshua’s review of revised personal wording and attribution is pending. |
-| 4. Build the public site | Pending | Requires the reviewed narrative and exported PDF. |
+| 4. Build the public site | Complete | Portable Linux build, public-file inventory, HTTP delivery and responsive browser checks passed. Full-size figure links support mobile inspection. Personal wording and attribution review remains pending. |
 | 5. Deploy from GitHub to Netlify | Pending | Requires the tested site, Joshua’s repository URL and account access. |
 | 6. Connect the domain and verify delivery | Pending | Requires the working Netlify deployment and DNS access. |
 
@@ -158,6 +158,13 @@ Exported `output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf` in Chrome. The 
 
 **Test and finish.** Build in a fresh checkout from tracked inputs only. Compare the downloadable PDF hash with Phase 3, inventory the publish directory against the public asset list, and verify private reports, review records and course archives are absent. Record exact commands, dependencies, routes exercised, and evidence of the desktop and mobile checks.
 
+
+### Phase 4 handoff
+
+- Added a Python 3.9+ standard-library site builder, Windows wrapper, Netlify settings, updated validator and clean-clone instructions. The build recreates site/ and copies 16 allowlisted public files, including the final PDF. The overview and artifacts use the shared introduction, ordered artifacts, PCB figures and both feedback records.
+- Made a temporary copy from git archive HEAD plus the Phase 4 changed files. Under Ubuntu 22.04 and Python 3.10.12, python3 -B scripts/build-site.py and python3 -B scripts/validate.py passed: seven HTML views, 139 references and 23 exported files. Review records, private reports and course archives were absent. The PDF SHA-256 was 3005a3e20699f3e20df1acd49fa43f8c869467ba2795616019aeed00f12d7248, matching Phase 3.
+- Ran scripts/inspect-browser.ps1 on the local temporary copy with Chrome and VS Code Node 24. All seven routes passed at 1440, 390 and 320 px without overflow, broken images, contrast findings or script errors. The skip link and all four details controls passed keyboard checks; reduced motion passed. Visually inspected mobile home and desktop PCB opening screenshots. A first browser attempt raced the build and returned 404s; the sequential rerun passed. Node rejected the UNC path, so use a local copy for browser checks.
+- Inspected screenshots of all seven artifact figures at 1440 and 390 px. Plot and schematic labels were small on phones, so each caption now links to the full-size image. Captions remained readable. The local HTTP check fetched all seven pages and 16 public files and compared their bytes; the served PDF matched the Phase 3 hash. Static validation checked all home and detail links. Personal wording and attribution review remains pending. Phase 5 needs the GitHub repository URL and account access.
 ## Phase 5 — Deploy the tested site from Joshua’s GitHub repository
 
 1. Joshua creates the GitHub repository. Use its supplied URL, check its existing branch/history, and connect the local repository without overwriting remote work. With publishing authorization, push the tested branch and verify the remote commit matches the intended local commit.

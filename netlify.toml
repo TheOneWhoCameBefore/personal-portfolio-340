@@ -1,0 +1,3 @@
+[build]
+  command = "python3 -B scripts/build-site.py && python3 -B scripts/validate.py"
+  publish = "site"

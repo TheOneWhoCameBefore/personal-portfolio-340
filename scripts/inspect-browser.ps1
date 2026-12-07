@@ -2,7 +2,7 @@
 param([switch]$Pdf, [switch]$FileAccess)
 $ErrorActionPreference = 'Stop'
 $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$runtimePath = 'C:\Users\joshsven\AppData\Local\Programs\Microsoft VS Code\Code.exe'
+$runtimePath = (Join-Path C:\Users\joshu\AppData\Local 'Programs\Microsoft VS Code\Code.exe')
 if (-not (Test-Path -LiteralPath $runtimePath)) { throw 'Existing VS Code JavaScript runtime not found; use Node 22+ to run scripts/browser-check.mjs.' }
 [IO.Directory]::CreateDirectory((Join-Path $taskRoot 'review')) | Out-Null
 $priorElectronFlag = $env:ELECTRON_RUN_AS_NODE
