@@ -15,7 +15,7 @@ def load(path):
 
 
 def normalized(text):
-    text = re.sub(r"(?<=\w)-[ \t]*\r?\n[ \t]*(?=\w)", "-", text)
+    text = re.sub(r"(?<=\w)([-\u2013])[ \t]*\r?\n[ \t]*(?=\w)", r"\1", text)
     return " ".join(text.replace("\u00ad", "").split())
 
 
@@ -103,6 +103,11 @@ def main():
                              (artifact["problem"], artifact["contribution"], artifact["media"]["caption"], artifact["result"])]
                 check(positions == sorted(set(positions)) and positions[0] >= 0,
                       f"Question, contribution, figure, and result are out of order for {artifact_id}.")
+
+    for artifact_id, page in (("receiver-simulation", model_page), ("receiver-breadboard", breadboard_page),
+                              ("receiver-pcb", pcb_retest_page), ("led-characterization", led_page)):
+        contains(page, artifacts[artifact_id]["demonstrates"])
+    contains(led_page, "10.81 mA with 270 Ω", "ln(I / 0.1 A)")
 
     spice = measurements["simulation"]
     contains(model_page, f'{-spice["notch_db_at_20000_hz"]:.1f} dB',

@@ -2,8 +2,8 @@
   "passed": true,
   "pdf": "output/pdf/Joshua-Svenson-ECEN340-Final-Portfolio.pdf",
   "pages": 8,
-  "sha256": "3005a3e20699f3e20df1acd49fa43f8c869467ba2795616019aeed00f12d7248",
-  "bytes": 1569205,
+  "sha256": "9b857efb6178e6769a2133f46743d225da91768edb10514d81fdd6b736d4989f",
+  "bytes": 1572770,
   "contentsDestinations": {
     "receiver-simulation": 2,
     "receiver-breadboard": 3,

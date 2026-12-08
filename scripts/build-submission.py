@@ -93,8 +93,9 @@ def simulation(entry, artifact):
     return section(entry, artifact["milestone"], "".join((
         p(artifact["problem"]), p(artifact["contribution"]), p(artifact["approach"][0]),
         figure(artifact["media"]), p(artifact["result"]), p(artifact["learning"]),
-        p(artifact["nextStep"]), p(artifact["limitations"][0], "method"),
+        p(artifact["limitations"][0], "method"),
         p(artifact["verification"], "method"),
+        p(artifact["demonstrates"]),
         p("Sources · Lab03.sch and the archived Lab 3 Milestone 1 netlist.cir.", "sources"),
     )))
 
@@ -110,6 +111,7 @@ def breadboard(entry, artifact, data):
           "Capturing the input, stages, bias, and supply at several drive levels could locate the flattening. "
           "A fixed-input sweep and source-off capture would establish gain variation and the noise floor.", "method"),
         fft_method(data, "scope_20.csv"),
+        p(artifact["demonstrates"]),
         p("Sources · scope_20.csv and Lab 3 report, pp. 7–10. The checkpoint’s scope_17.csv is a transmitter capture.", "sources"),
     )))
 
@@ -144,6 +146,7 @@ def pcb_test(artifact, data, transmitters):
         spectrum_table(data, "Replacement receiver spectral peaks"),
         p(artifact["limitations"][0], "method"), p(artifact["limitations"][1]),
         p(artifact["learning"]), fft_method(data, "r26.csv"),
+        p(artifact["demonstrates"]),
         p(f"Transmitter check · The separate trans23.csv CH2 trace has a dominant bin at {tx['dominant_bin_hz']/1000:.2f} kHz. "
           "The transmitter probe node was unconfirmed.", "sources"),
     )))
@@ -189,6 +192,7 @@ def led_page(entry, artifact, data):
           "method"),
         p(artifact["learning"]),
         p("The fit and baseline exclude the DMM readings. The original bench calibration sequence is unknown.", "method"),
+        p(artifact["demonstrates"]),
         p("Sources · scope_0.csv, Qucs-S sense circuit, and Lab 4 report, pp. 2–3 and 8.", "sources"),
     )))
 

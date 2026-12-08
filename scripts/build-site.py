@@ -426,6 +426,7 @@ for index, artifact in enumerate(artifacts):
         <h3>Approach</h3><ul>{approach}</ul>
         <h3>Limitations</h3><ul>{limits}</ul>
       </details>
+      <section class="artifact-section"><h2>Ability demonstrated</h2>{paragraph(artifact["demonstrates"])}</section>
     </article>
     <aside class="artifact-sidebar" aria-label="Source evidence">
       <div class="sidebar-block"><h2>Original work &amp; evidence</h2><ul>{links}</ul></div>

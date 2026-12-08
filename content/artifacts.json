@@ -9,7 +9,7 @@
     "problem": "A laser tag receiver identifies the player from the rate of light pulses hitting its photodiode. On a 3.3 V supply with two amplifier stages, we needed to amplify the 1.25–3.636 kHz player tones while keeping stronger lighting interference near 20 kHz out of the second stage.",
     "contribution": "My lab partner and I built the Qucs-S receiver model together. I chose to put a twin-T notch between the amplifier stages and tuned its resistors and capacitors to suppress the interference before the second stage amplified the signal.",
     "result": "The dip marked at 20 kHz shows a 77.0 dB modeled reduction from the first-stage output to the notch output. Across 1.25–3.636 kHz, the full receiver’s modeled output voltage per unit of input current varies by 6.67 dB, above the lab’s 3 dB target. Players at different tone frequencies could produce uneven output levels even at the same input current.",
-    "demonstrates": "I used the intermediate nodes to isolate the filter’s effect and checked the full input-to-output response against the player-band target.",
+    "demonstrates": "This work demonstrates my ability to synthesize a filter and verify its response against engineering specifications.",
     "approach": [
       "I chose 796 Ω for each series resistor and 10 nF for each series capacitor. The matching shunt values, 398 Ω and 20 nF, put the ideal notch near 20 kHz using 1/(2πRC).",
       "The AC rerun held the original DC bias and drove the modeled photodiode input with a 40 nA small signal. The plot divides the notch output (notch_out) by the first-stage output (s1_out). The player-band check uses the final output (out) divided by the input current."
@@ -56,7 +56,7 @@
     "problem": "The laser tag receiver turns pulses from a test laser into electrical tones. Building the modeled circuit on a breadboard let us see how actual part values and the limits of the physical amplifier affected that waveform.",
     "contribution": "My lab partner and I assembled the breadboard. I measured the available resistors and capacitors, chose parts close to the model values, and recorded and checked the oscilloscope exports.",
     "result": "In the first 5 ms shown from scope_20.csv, the highest CH1 sample is 3.16 V. The tops of several cycles flatten near 3.14 V. A rectangular FFT of the full capture gives 350, 349, and 369 mV RMS at the three player tones, a 0.48 dB spread for this capture.",
-    "demonstrates": "I checked actual component values against the simulation, captured the physical response, and went back to the raw samples to verify what the graph showed.",
+    "demonstrates": "This work demonstrates my ability to test a physical circuit and verify its behavior using raw measurement data.",
     "approach": [
       "We tested the breadboard receiver with the lab laser and saved its response. The time plot uses CH1 from the confirmed breadboard export, scope_20.csv.",
       "The spectrum uses the strongest rectangular FFT bin within ±100 Hz of each player tone. Excluding those bands from the remaining search leaves a largest bin of 135 mV RMS near 6 kHz, 214 mV below the weakest player peak."
@@ -105,7 +105,7 @@
     "problem": "We moved the laser tag receiver from the breadboard onto a fabricated board and expected to see player-tone peaks. My lab partner and I populated and tested the class-order board, but the scope showed a steady line. A classmate called attention to the display, and after checking the bench setup I went back to the KiCad schematic.",
     "contribution": "My lab partner and I drew the KiCad schematic together, and I laid out the PCB with input from my partner. I traced the fault from the schematic to the routed pins, corrected the connections, and chose to reorder. My lab partner and I soldered and tested the replacement together.",
     "result": "The replacement arrived one day before the deadline. On the retest, the receiver spectrum showed peaks near 1,250, 2,000, and 3,636 Hz. In the saved r26.csv capture, even the weakest player peak (355 mV RMS) stands 207 mV above the largest bin outside the player-tone bands.",
-    "demonstrates": "I traced a bench symptom to specific PCB connections, weighed repair options on a deadline, and used the retest to check whether the receiver recovered the player tones.",
+    "demonstrates": "This work demonstrates my ability to find the root cause of a PCB fault, choose a repair under deadline constraints, and verify the result.",
     "approach": [
       "Tracing U1 pins 3 and 5 and the twin-T shunt returns through KiCad led me to circuit ground (GND, 0 V). These connections belonged on the mid-supply reference (/vgnd, about 1.65 V), which gives the signal room to swing in both directions on a 3.3 V supply. I rerouted those connections to /vgnd. U1 pin 4 stayed on GND as the amplifier’s negative supply pin.",
       "With a week left, I considered cutting traces and rewiring by hand, asking the BYU shop, or reordering from JLCPCB. Given the tight routing and the uncertain shop turnaround, I chose to reroute and reorder."
@@ -188,7 +188,7 @@
     "problem": "The transmitter’s LED sends the pulses that the laser tag receiver detects. To choose a series resistor for a target current, we needed to know how much voltage the LED drops as the current changes.",
     "contribution": "My lab partner and I shared the LED sweep and bench testing. While we were troubleshooting, I identified two damaged resistors.",
     "result": "At 5.0 V the scope-only fit predicts 10.81 mA with 270 Ω and 113.26 mA with 22 Ω. The Lab 4 report records 11.0 and 116.0 mA, respectively. The 22 Ω comparison checks the fit within the measured range. The 270 Ω comparison is an extrapolation below it.",
-    "demonstrates": "I checked components during troubleshooting and learned to turn two scope voltages into the current and voltage a diode model needs.",
+    "demonstrates": "This work demonstrates my ability to turn oscilloscope measurements into a component model and check its predictions against bench results.",
     "approach": [
       "A high-side PMOS swept current through the LED and a nominal 10 Ω sense resistor. With both probes referenced to ground, CH2 measured the LED anode and CH1 measured its cathode at the top of the resistor.",
       "Subtract the quiet CH1 baseline from the sense reading. Divide the corrected CH1 voltage by 10 Ω to get current, and subtract it from CH2 to get the voltage across the LED. The scope-only fit uses 20 ms averages of these pairs. At each 5.0 V load, the predicted current is where the fitted LED drop plus the resistor drop adds up to 5.0 V."

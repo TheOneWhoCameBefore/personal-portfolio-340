@@ -348,11 +348,13 @@ def figures(bread_zoom, pcb_fft, spice, led):
     renderSVG.drawToFile(drawing, str(FIGURES / "led-iv.svg"))
 
 
-def photo(path, out, *, crop=None, max_size=(1800, 1100)):
+def photo(path, out, *, crop=None, max_size=(1800, 1100), rotate=0):
     with Image.open(FINAL / path) as original:
         image = ImageOps.exif_transpose(original).convert("RGB")
         if crop:
             image = image.crop(crop)
+        if rotate:
+            image = image.rotate(rotate, expand=True)
         image.thumbnail(max_size)
         image.save(FIGURES / out, quality=92, optimize=True)
 
@@ -385,7 +387,7 @@ def main():
     photo("20261204_160612.jpg", "receiver-boards.jpg", crop=(195, 555, 3700, 1685))
     photo("20261204_160708.jpg", "receiver-detail.jpg")
     photo("image copy.png", "schematic-markup.jpg", crop=(25, 267, 1500, 875), max_size=(1500, 1100))
-    photo("PCB_fixed_marked.jpg", "routing-markup.jpg", crop=(40, 55, 594, 1210), max_size=(900, 1250))
+    photo("PCB_fixed_marked.jpg", "routing-markup.jpg", crop=(40, 55, 594, 1210), max_size=(1250, 900), rotate=-90)
     downloads = FIGURES / "downloads"
     downloads.mkdir(exist_ok=True)
     for path in (sources["breadboard_receiver"], sources["pcb_receiver"], sources["led_sweep"]):
